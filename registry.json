@@ -1,0 +1,150 @@
+[
+  {
+    "feature": "dashboard",
+    "html": "features-dashboard.html"
+  },
+  {
+    "feature": "players",
+    "html": "features-players.html"
+  },
+  {
+    "feature": "attendance",
+    "html": "features-attendance.html"
+  },
+  {
+    "feature": "wellness",
+    "html": "features-wellness.html"
+  },
+  {
+    "feature": "matches",
+    "html": "features-matches.html"
+  },
+  {
+    "feature": "schedule",
+    "html": "features-schedule.html"
+  },
+  {
+    "feature": "preclass",
+    "html": "features-preclass.html"
+  },
+  {
+    "feature": "scores",
+    "html": "features-scores.html"
+  },
+  {
+    "feature": "teamMaker",
+    "html": "features-teamMaker.html"
+  },
+  {
+    "feature": "lineups",
+    "html": "features-lineups.html"
+  },
+  {
+    "feature": "tactics",
+    "html": "features-tactics.html"
+  },
+  {
+    "feature": "fitness",
+    "html": "features-fitness.html"
+  },
+  {
+    "feature": "gym",
+    "html": "features-gym.html"
+  },
+  {
+    "feature": "timer",
+    "html": "features-timer.html"
+  },
+  {
+    "feature": "reports",
+    "html": "features-reports.html"
+  },
+  {
+    "feature": "attendanceSummary",
+    "html": "features-attendanceSummary.html"
+  },
+  {
+    "feature": "teamReport",
+    "html": "features-teamReport.html"
+  },
+  {
+    "feature": "parentLinks",
+    "html": "features-parentLinks.html"
+  },
+  {
+    "feature": "development",
+    "html": "features-development.html"
+  },
+  {
+    "feature": "compare",
+    "html": "features-compare.html"
+  },
+  {
+    "feature": "playerAttendance",
+    "html": "features-playerAttendance.html"
+  },
+  {
+    "feature": "playerProfile",
+    "html": "features-playerProfile.html"
+  },
+  {
+    "feature": "playerProgressReport",
+    "html": "features-playerProgressReport.html"
+  },
+  {
+    "feature": "attendanceTrends",
+    "html": "features-attendanceTrends.html"
+  },
+  {
+    "feature": "branches",
+    "html": "features-branches.html"
+  },
+  {
+    "feature": "coaches",
+    "html": "features-coaches.html"
+  },
+  {
+    "feature": "coachHours",
+    "html": "features-coachHours.html"
+  },
+  {
+    "feature": "payroll",
+    "html": "features-payroll.html"
+  },
+  {
+    "feature": "payments",
+    "html": "features-payments.html"
+  },
+  {
+    "feature": "finance",
+    "html": "features-finance.html"
+  },
+  {
+    "feature": "inventory",
+    "html": "features-inventory.html"
+  },
+  {
+    "feature": "groups",
+    "html": "features-groups.html"
+  },
+  {
+    "feature": "settings",
+    "html": "features-settings.html"
+  },
+  {
+    "feature": "pin",
+    "html": "features-pin.html"
+  },
+  {
+    "feature": "guide",
+    "html": "features-guide.html"
+  },
+  {
+    "feature": "install",
+    "html": "features-install.html"
+  },
+  {
+    "feature": "feedback",
+    "html": "features-feedback.html"
+  }
+]
