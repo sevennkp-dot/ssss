@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3477">
+  <meta name="description" content="จัดการอคาเดมีฟุตบอลของคุณในที่เดียว">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>ห้องเรียนฟุตบอล · Academy Manager</title>
+    <style id="page-coachHours-css">
+/* coachHours page styles */
+body[data-page="coachHours"] { --page-route: "coachHours"; }
+.coach-hours-dashboard{display:grid;max-width:1120px;gap:12px;margin:0 auto}.coach-hours-hero{min-height:104px;display:flex;align-items:center;padding:18px 20px;border-radius:14px;color:#fff;background:linear-gradient(115deg,#173a67,#285f9d);box-shadow:0 10px 24px rgba(25,64,112,.16)}.coach-hours-hero div{display:grid;gap:3px}.coach-hours-eyebrow{font-size:8px;font-weight:900;letter-spacing:.9px;opacity:.72}.coach-hours-hero h2{margin:0;font-size:19px}.coach-hours-hero p{margin:0;font-size:9px;opacity:.78}
+.coach-hours-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.coach-hours-tabs button{display:flex;min-height:48px;align-items:center;justify-content:center;gap:7px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#69798a;font-size:10px;cursor:pointer}.coach-hours-tabs button span{display:grid;width:24px;height:24px;place-items:center;border-radius:7px;background:#edf3f7;color:#50708f;font-size:11px}.coach-hours-tabs button.active{border-color:#91c9bd;background:#effaf7;color:#1c7a62}
+.coach-hours-team-strip{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none}.coach-hours-team-strip::-webkit-scrollbar{display:none}.coach-hours-team-tab{display:flex;min-height:46px;flex:0 0 auto;align-items:center;gap:7px;padding:6px 9px 6px 6px;border:1px solid #e2e8ef;border-radius:11px;background:#fff;color:#4e637a;font-size:9px;cursor:pointer}.coach-hours-team-tab.active{border-color:#70b1df;background:#edf7fd;color:#23669a}.coach-hours-team-avatar{display:grid;width:32px;height:32px;place-items:center;border-radius:9px;background:#eaf1f7;color:#54779a;font-size:10px;font-weight:900}.coach-hours-team-tab small{display:grid;min-width:18px;height:18px;place-items:center;border-radius:6px;background:#f1f4f7;color:#718195;font-size:8px}
+.coach-hours-date-bar{display:grid;grid-template-columns:44px minmax(220px,1fr) 44px 44px;align-items:center;gap:7px}.coach-hours-date-bar>button,.coach-hours-settings{min-height:42px;border:1px solid #e2e8ef;border-radius:10px;background:#fff;color:#61748a;font-size:16px;cursor:pointer}.coach-hours-date-bar label{position:relative;display:grid;min-height:42px;place-items:center;border:1px solid #e2e8ef;border-radius:10px;background:#fff}.coach-hours-date-bar label strong{font-size:10px;color:#40556d}.coach-hours-date-bar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.coach-hours-settings{font-size:13px}
+.coach-hours-session-card{display:grid;gap:7px}.coach-hours-session-card article{display:flex;min-height:58px;align-items:center;padding:10px 13px;border:1px solid #dfe6ed;border-radius:12px;background:#fff}.coach-hours-session-card article>div{display:grid;gap:3px}.coach-hours-session-card strong{color:#40546b;font-size:11px}.coach-hours-session-card small{color:#8794a3;font-size:9px}
+.coach-hours-all-present{display:flex;min-height:42px;align-items:center;justify-content:center;gap:8px;border:1px solid #dfe7ec;border-radius:10px;background:#fff;color:#65778a;font-size:10px;cursor:pointer}.coach-hours-all-present span{display:grid;width:18px;height:18px;place-items:center;border:1px solid #aab9c5;border-radius:4px;color:#fff;font-size:10px}.coach-hours-all-present.active{border-color:#8fcdb7;background:#effaf6;color:#1b7b62}.coach-hours-all-present.active span{border-color:#38a27a;background:#38a27a}
+.coach-hours-roster{display:grid;gap:8px}.coach-hours-card{display:grid;grid-template-columns:46px minmax(120px,1fr) auto auto;align-items:center;gap:11px;min-height:86px;padding:10px 12px;border:1px solid #dfe6ed;border-radius:14px;background:#fff;box-shadow:0 4px 12px rgba(35,55,75,.035)}.coach-hours-avatar{width:46px;height:46px;border-radius:12px;background:#eef3f7}.coach-hours-copy{display:grid;gap:3px}.coach-hours-copy strong{color:#40546b;font-size:11px}.coach-hours-copy small{color:#8794a3;font-size:8px}.coach-hours-statuses{display:flex;gap:5px}.coach-hours-statuses button{display:flex;min-height:34px;align-items:center;gap:4px;padding:0 8px;border:1px solid #e3e8ed;border-radius:8px;background:#fff;color:#74859a;font-size:9px;cursor:pointer}.coach-hours-statuses button span{display:grid;width:18px;height:18px;place-items:center;border-radius:50%;background:#eff3f6;font-size:8px}.coach-hours-statuses button.active.present{border-color:#8ac9a9;background:#edf8f2;color:#23795c}.coach-hours-statuses button.active.absent{border-color:#e6a6a2;background:#fff1f0;color:#b44d48}.coach-hours-statuses button.active.leave{border-color:#e4c27e;background:#fff8e9;color:#9c7021}.coach-hours-statuses button.active.unavailable{border-color:#bfc8d1;background:#f4f6f8;color:#6f7d8d}.coach-hours-edit{min-height:34px;border:1px solid #dfe6ed;border-radius:8px;background:#fff;color:#557396;font-size:9px;cursor:pointer}
+@media(max-width:760px){.coach-hours-dashboard{gap:9px}.coach-hours-hero{min-height:86px;padding:15px}.coach-hours-hero h2{font-size:17px}.coach-hours-tabs{gap:5px}.coach-hours-tabs button{min-height:44px}.coach-hours-team-strip{margin:0 -2px}.coach-hours-team-tab{min-height:42px}.coach-hours-date-bar{grid-template-columns:38px minmax(150px,1fr) 38px 38px}.coach-hours-card{grid-template-columns:42px minmax(0,1fr);gap:8px;padding:9px}.coach-hours-avatar{width:42px;height:42px}.coach-hours-statuses{grid-column:1/-1}.coach-hours-statuses button{flex:1;justify-content:center}.coach-hours-edit{grid-column:1/-1;width:100%}}
+.coach-hours-hero{justify-content:space-between;gap:12px}.coach-hours-add{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#fff;color:#274f78;font-size:10px;font-weight:850;cursor:pointer}.coach-hours-add span{font-size:16px}
+.coach-finance-date{display:flex;align-items:center;gap:8px;color:#77602f;font-size:9px}.coach-finance-date input{min-height:30px;padding:4px 8px;border:1px solid #efd49d;border-radius:8px;background:#fff;color:#77571d;font:inherit}
+.coach-finance-dashboard{display:grid;gap:10px}.coach-finance-period{display:grid;gap:8px;padding:10px 12px;border:1px solid #f1ddb7;border-radius:12px;background:#fffaf0}.coach-finance-period>div:first-child{display:flex;align-items:center;gap:7px;color:#77602f;font-size:10px}.coach-finance-period-chips{display:flex;gap:6px;overflow-x:auto}.coach-finance-period-chips button{min-height:28px;flex:0 0 auto;padding:0 8px;border:1px solid #efd49d;border-radius:999px;background:#fff;color:#927c48;font-size:8px;cursor:pointer}.coach-finance-period-chips button.active{border-color:#dfbd63;background:#fff0c7;color:#77571d}.coach-finance-summary{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(260px,1.2fr);align-items:center;min-height:126px;padding:18px;border-radius:16px;background:linear-gradient(120deg,#17385f,#285f91);color:#fff}.coach-finance-summary header{display:grid;gap:5px}.coach-finance-summary header small{font-size:9px;opacity:.72}.coach-finance-summary header strong{font-size:28px}.coach-finance-summary-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.coach-finance-summary-metrics>div{display:grid;grid-template-columns:12px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:6px;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.07)}.coach-finance-dot{grid-row:1/3;width:8px;height:8px;border-radius:50%}.coach-finance-dot.waiting{background:#f6b95b}.coach-finance-dot.paid{background:#58d3aa}.coach-finance-summary-metrics small{font-size:8px;opacity:.72}.coach-finance-summary-metrics strong{font-size:13px}.coach-finance-subtabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid #dfe7ef;border-radius:11px;background:#fff;overflow:hidden}.coach-finance-subtabs button{display:flex;min-height:44px;align-items:center;justify-content:center;gap:7px;border:0;border-right:1px solid #edf1f5;background:#fff;color:#718195;font-size:9px;cursor:pointer}.coach-finance-subtabs button:last-child{border-right:0}.coach-finance-subtabs button.active{background:#edf8fb;color:#226f92}.coach-finance-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:7px}.coach-finance-toolbar label{display:grid;grid-template-columns:30px 1fr;align-items:center;min-height:40px;border:1px solid #dde6ee;border-radius:10px;background:#fff}.coach-finance-toolbar label span{text-align:center;color:#8796a6}.coach-finance-toolbar input{min-width:0;border:0;background:transparent}.coach-finance-toolbar .button{min-height:40px}.coach-finance-list{display:grid;gap:7px}.coach-finance-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:74px;padding:9px 11px;border:1px solid #dfe6ed;border-radius:12px;background:#fff}.coach-finance-avatar{width:46px;height:46px;border-radius:12px;background:#eef3f7}.coach-finance-row>div:nth-child(2){display:grid;gap:2px}.coach-finance-row>div:nth-child(2) strong{color:#40546b;font-size:10px}.coach-finance-row>div:nth-child(2) small{color:#8794a3;font-size:8px}.coach-finance-status{display:grid;justify-items:end;gap:2px}.coach-finance-status small{font-size:8px}.coach-finance-status strong{font-size:11px}.coach-finance-status.waiting{color:#a26d24}.coach-finance-status.paid{color:#23795c}.coach-finance-status.empty{color:#8794a3}.coach-finance-edit{min-height:34px;border:1px solid #dfe6ed;border-radius:8px;background:#fff;color:#557396;font-size:9px;cursor:pointer}
+.coach-finance-records{display:grid;gap:5px;min-width:0}.coach-finance-record{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:7px;padding:6px 8px;border:1px solid #e8edf1;border-radius:8px;background:#fbfcfd}.coach-finance-record>span{display:grid;gap:2px;min-width:0}.coach-finance-record strong,.coach-finance-record b{font-size:9px}.coach-finance-record small{color:#7b8998;font-size:8px}.coach-finance-record.paid b{color:#23795c}.coach-finance-record.waiting b{color:#a26d24}.coach-finance-slip{min-height:30px;padding:0 8px;border:1px solid #dfe6ed;border-radius:7px;background:#fff;color:#456d91;font-size:8px;cursor:pointer}.coach-finance-dated-summary{display:grid;gap:10px}.coach-finance-date-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}.coach-finance-date-cards article{display:grid;gap:6px;padding:12px;border:1px solid #dfe7ef;border-radius:10px;background:#fff}.coach-finance-date-cards small{color:#74859a;font-size:9px}.coach-finance-date-cards strong{color:#274f78;font-size:15px}.payroll-slip-field{display:grid;gap:7px}.payroll-slip-field>span:first-child{font-weight:700}.payroll-slip-field input[type=file]{font:inherit}.payroll-slip-field .field-hint,.payroll-slip-field [data-payroll-slip-filename]{color:#74859a;font-size:9px}
+@media(max-width:760px){.coach-finance-summary{grid-template-columns:1fr;padding:14px}.coach-finance-summary-metrics{margin-top:10px}.coach-finance-toolbar{grid-template-columns:1fr 1fr}.coach-finance-toolbar label{grid-column:1/-1}.coach-finance-row{grid-template-columns:42px minmax(0,1fr) auto}.coach-finance-avatar{width:42px;height:42px}.coach-finance-edit{grid-column:1/-1;width:100%}}
+@media(max-width:760px){.coach-finance-record{grid-template-columns:minmax(0,1fr) auto auto}.coach-finance-record>span{grid-column:1/-1}.coach-finance-date{justify-content:space-between}.coach-finance-row{grid-template-columns:42px minmax(0,1fr)}.coach-finance-row>.coach-finance-records{grid-column:1/-1}.coach-finance-row>.coach-finance-edit{grid-column:1/-1}}
+.coach-finance-record .coach-finance-edit{min-height:30px;padding:0 8px}.coach-finance-record .coach-finance-edit,.coach-finance-record .coach-finance-slip{grid-column:auto;width:auto}
+  </style>
+</head>
+<body class="logged-out" data-page="coachHours">
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-shell">
+      <header class="login-brand">
+        <span class="login-brand-mark" aria-hidden="true">⚽</span>
+        <h1 id="login-title" data-auth-copy="title">ห้องเรียนฟุตบอล</h1>
+        <p data-auth-copy="tagline">จัดการอคาเดมีครบในที่เดียว</p>
+      </header>
+      <div class="login-card">
+        <div class="auth-language" role="group" aria-label="ภาษา / Language">
+          <button type="button" class="active" data-auth-language="th" aria-pressed="true">ไทย</button>
+          <button type="button" data-auth-language="en" aria-pressed="false">English</button>
+        </div>
+        <div class="auth-mode" id="auth-mode" role="group" aria-label="บัญชีผู้ใช้">
+          <button type="button" class="active" data-auth-mode="sign-in" aria-pressed="true" data-auth-copy="signInTab">เข้าสู่ระบบ</button>
+          <button type="button" data-auth-mode="sign-up" aria-pressed="false" data-auth-copy="signUpTab">สมัครใหม่</button>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label class="auth-field" id="auth-email-field"><span data-auth-copy="email">อีเมล</span><input type="email" name="email" autocomplete="email" placeholder="coach@email.com" required></label>
+          <label class="auth-field" id="auth-password-field">
+            <span data-auth-copy="password">รหัสผ่าน</span>
+            <span class="auth-password-wrap">
+              <input id="auth-password" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="รหัสผ่าน" required>
+              <button type="button" class="auth-password-toggle" data-action="toggle-password" aria-label="แสดงรหัสผ่าน">◉</button>
+            </span>
+          </label>
+          <label class="auth-field" id="auth-confirm-field" hidden><span data-auth-copy="confirmPassword">ยืนยันรหัสผ่าน</span><input id="auth-confirm-password" type="password" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="ยืนยันรหัสผ่าน"></label>
+          <button type="button" class="auth-forgot" data-action="forgot-password" data-auth-copy="forgot">ลืมรหัสผ่าน?</button>
+          <p class="form-message" id="auth-message" role="status"></p>
+          <button type="submit" class="button button-primary auth-submit" id="auth-submit" data-auth-copy="signInButton">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-labelledby="more-menu-title" aria-hidden="true">
+      <div class="more-menu-header">
+        <div class="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">⚽</span>
+          <span class="sidebar-brand-copy"><strong id="more-menu-title">ห้องเรียนฟุตบอล</strong><small>ACADEMY MANAGER</small></span>
+        </div>
+        <button type="button" class="icon-button sidebar-close" data-more-open aria-label="ปิดเมนู" aria-expanded="false">×</button>
+      </div>
+      <div class="academy-switcher">
+        <span class="academy-avatar">A</span>
+        <span><small>อคาเดมีของคุณ</small><strong data-academy-name>อคาเดมีของฉัน</strong></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="เมนูเพิ่มเติม"></nav>
+      <div class="sidebar-footer">
+        <span class="storage-dot"></span>
+        <button type="button" class="storage-status" id="storage-status" data-action="retry-save">เชื่อมต่อฐานข้อมูลแล้ว</button>
+        <button type="button" class="icon-button" data-page="settings" aria-label="ตั้งค่า">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button type="button" class="icon-button mobile-menu" id="mobile-menu" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="page-heading">
+          <div class="eyebrow" id="page-eyebrow">ภาพรวม</div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">ภาพรวมการฝึกซ้อมและการจัดการอคาเดมี</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="profile-menu-wrap">
+            <button type="button" class="profile-button topbar-academy-pill" id="profile-button" aria-label="เมนูบัญชี" aria-haspopup="true" aria-expanded="false">
+              <span class="profile-avatar" data-manager-initial>🏆</span>
+              <span class="profile-name" data-academy-name>อคาเดมีของฉัน</span>
+              <span class="topbar-role-badge" id="topbar-role-badge"></span>
+              <span class="chevron">⌄</span>
+            </button>
+            <div class="profile-menu" id="profile-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-page="settings">ตั้งค่าโปรไฟล์</button>
+              <button type="button" role="menuitem" data-action="sign-out">ออกจากระบบ</button>
+            </div>
+          </div>
+          <button type="button" class="icon-button topbar-utility topbar-search-btn" data-action="open-global-search" aria-label="ค้นหานักเตะ" title="ค้นหานักเตะ (⌘K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-add-btn" id="top-add" aria-label="เพิ่มรายการ" title="เพิ่มรายการ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility" data-page="settings" aria-label="ตั้งค่า" title="ตั้งค่าโปรไฟล์">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.11H21a2 2 0 1 1 0 4h-.09c-.63.09-1.14.51-1.51 1.11Z"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-signout-btn" data-action="sign-out" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+          <label class="global-search" hidden aria-hidden="true">
+            <input id="global-search" type="search" placeholder="ค้นหานักเตะ..." aria-label="ค้นหานักเตะ">
+          </label>
+        </div>
+      </header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <main id="parent-portal" class="parent-portal" aria-live="polite"></main>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <dialog class="dialog search-modal-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="search-modal-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="global-search-modal-input" type="search" placeholder="ค้นหา ชื่อ, ชื่อเล่น, รุ่น, ตำแหน่ง..." aria-label="ค้นหานักเตะ" autocomplete="off">
+      <button type="button" class="search-modal-close" data-close-dialog>ปิด</button>
+    </div>
+    <h2 id="search-dialog-title" class="sr-only">ค้นหานักเตะ</h2>
+    <div id="global-search-results" class="search-modal-results"></div>
+  </dialog>
+  <dialog class="dialog" id="record-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow" id="dialog-eyebrow">จัดการข้อมูล</p><h2 id="dialog-title">เพิ่มรายการ</h2><p id="dialog-description"></p></div>
+      <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="ปิด">×</button>
+    </div>
+    <form id="record-form" class="form-grid"></form>
+  </dialog>
+  <dialog class="dialog dialog-small" id="pin-dialog" aria-labelledby="pin-title">
+    <div class="dialog-header"><div><p class="eyebrow">ความเป็นส่วนตัว</p><h2 id="pin-title">ปลดล็อกแอป</h2><p>PIN เป็นเพียงการล็อกหน้าจอ ข้อมูลในเบราว์เซอร์ไม่ได้เข้ารหัส</p></div></div>
+    <form id="pin-form" class="form-grid">
+      <label class="field"><span>PIN 4–8 หลัก</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="current-password"></label>
+      <button class="button button-primary" type="submit">ปลดล็อก</button>
+      <p class="form-message" id="pin-message" role="status"></p>
+    </form>
+  </dialog>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform-loader.js" defer></script>
+  <script src="app.js" defer></script>
+  <script id="page-coachHours-js">
+window.ACADEMY_PAGE_ROUTE = "coachHours";
+// Page entry for coachHours. Shared app logic is in app.js.
+  </script>
+</body>
+</html>

@@ -1,0 +1,1950 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3477">
+  <meta name="description" content="จัดการอคาเดมีฟุตบอลของคุณในที่เดียว">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>ห้องเรียนฟุตบอล · Academy Manager</title>
+    <style id="page-tactics-css">
+body[data-page="tactics"] {
+  --tactics-bg: #0b1118;
+  --tactics-panel: #111a24;
+  --tactics-border: #293644;
+  --tactics-muted: #9aa8b7;
+  --tactics-green: #24945a;
+  background: var(--tactics-bg);
+}
+
+dialog.tactics-preview-dialog:not([open]) {
+  display: none;
+}
+
+dialog.tactics-preview-dialog[open] {
+  display: flex;
+  z-index: 60;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 24px));
+  height: min(86dvh, 760px);
+  max-height: min(86dvh, 760px);
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #293847;
+  border-radius: 18px;
+  background: #101923;
+  color: #edf2f7;
+  box-shadow: 0 28px 90px rgba(0,0,0,.42);
+}
+
+dialog.tactics-preview-dialog::backdrop {
+  background: rgba(5,12,19,.68);
+  backdrop-filter: blur(4px);
+}
+
+body.tactics-preview-open .mobile-nav {
+  display: none !important;
+}
+
+.tactics-preview-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px 15px;
+  border-bottom: 1px solid #273543;
+  background: linear-gradient(120deg,#132538,#173b35);
+}
+
+.tactics-preview-header .eyebrow {
+  margin: 0;
+  color: #86d7a9;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+.tactics-preview-header h2 {
+  margin: 4px 0;
+  color: #fff;
+  font-size: 19px;
+}
+
+.tactics-preview-header p:last-child {
+  margin: 0;
+  color: #b7c8d6;
+  font-size: 10px;
+}
+
+.tactics-preview-header .dialog-close {
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.16);
+  color: #e3edf5;
+}
+
+.tactics-preview-body {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  padding: 20px;
+}
+
+.tactics-preview-main {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  align-items: stretch;
+  gap: 20px;
+}
+
+.tactics-preview-pitch {
+  position: relative;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: .64;
+  min-width: 0;
+  justify-self: center;
+  overflow: hidden;
+  border: 2px solid rgba(235,255,241,.82);
+  border-radius: 10px;
+  background: repeating-linear-gradient(0deg,#176c43 0 12.5%,#1d794c 12.5% 25%);
+  box-shadow: 0 12px 30px rgba(0,0,0,.24);
+}
+
+.tactics-preview-halfway {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 0;
+  left: 0;
+  border-top: 1px solid rgba(245,255,248,.72);
+}
+
+.tactics-preview-center-circle {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 23%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(245,255,248,.72);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.tactics-preview-box {
+  position: absolute;
+  z-index: 1;
+  right: 26%;
+  left: 26%;
+  height: 12%;
+  border: 1px solid rgba(245,255,248,.72);
+}
+
+.tactics-preview-box-top { top: 0; border-top: 0; }
+.tactics-preview-box-bottom { bottom: 0; border-bottom: 0; }
+
+.tactics-preview-drawings {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tactics-preview-drawings .tactics-drawing {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: .8;
+  vector-effect: non-scaling-stroke;
+}
+
+.tactics-preview-drawings .tactics-run { stroke: #f4f8ff; stroke-dasharray: 2 1.4; }
+.tactics-preview-drawings .tactics-pass { stroke: #f9d66b; }
+.tactics-preview-drawings .tactics-shot { stroke: #ff7468; stroke-width: 1.1; }
+.tactics-preview-drawings .tactics-dribble { stroke: #73d99a; stroke-dasharray: 1.2 1; }
+.tactics-preview-drawings .tactics-pen { stroke: #f8f6ea; stroke-width: .65; }
+.tactics-preview-drawings .tactics-area { fill: rgba(255,210,77,.18); stroke: #ffd45e; stroke-dasharray: 1.5 1; }
+.tactics-preview-drawings .tactics-marker circle { fill: #f5f7fb; stroke: #19304a; stroke-width: .5; }
+.tactics-preview-drawings .tactics-equipment circle { fill: #ffbf3f; stroke: #fff2c6; stroke-width: .5; }
+.tactics-preview-drawings marker path { fill: currentColor; }
+.tactics-preview-drawings .tactics-run { color: #f4f8ff; }
+.tactics-preview-drawings .tactics-pass { color: #f9d66b; }
+.tactics-preview-drawings .tactics-shot { color: #ff7468; }
+.tactics-preview-drawings .tactics-dribble { color: #73d99a; }
+.tactics-preview-drawings .tactics-drawing-group.is-animation-active .tactics-drawing { filter: drop-shadow(0 0 2px #fff); stroke-width: 1.25; }
+.tactics-preview-drawings .tactics-step-number circle { fill: #f3b331; stroke: #fff; stroke-width: .55; }
+.tactics-preview-drawings .tactics-step-number text { fill: #17212b; font-size: 2.4px; font-weight: 900; text-anchor: middle; }
+.tactics-preview-drawings .tactics-drawing-group.is-animation-active .tactics-step-number circle { fill: #fff; stroke: #f1a20c; stroke-width: 1; }
+.tactics-preview-drawings .tactics-drawing-group.is-animation-active .tactics-step-number text { fill: #115c39; }
+
+.tactics-preview-animation-marker {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 50%;
+  background: #e84d42;
+  box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  font-size: 12px;
+  line-height: 1;
+  transform: translate(-50%,-50%);
+}
+
+.tactics-preview-player {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  min-width: 24px;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%,-50%);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+}
+
+.tactics-preview-avatar {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 50%;
+  background: #1d5d9b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 850;
+  box-shadow: 0 2px 6px rgba(0,0,0,.34);
+}
+
+.tactics-preview-no-photo {
+  background: #32485b;
+  color: #b7c8d6;
+}
+
+.tactics-preview-no-photo svg {
+  width: 58%;
+  height: 58%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.tactics-preview-player .player-photo-image { border-radius: 50%; }
+
+.tactics-preview-player .tactics-preview-jersey {
+  position: absolute;
+  right: -3px;
+  bottom: 11px;
+  display: grid;
+  min-width: 14px;
+  height: 14px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3b331;
+  color: #142234;
+  font-size: 7px;
+  font-weight: 900;
+  text-shadow: none;
+}
+
+.tactics-preview-player small {
+  max-width: 65px;
+  overflow: hidden;
+  margin-top: 1px;
+  font-size: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tactics-preview-player-position { display: none; }
+
+.tactics-preview-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #e3f3e7;
+  font-size: 11px;
+  transform: translate(-50%,-50%);
+}
+
+.tactics-preview-details {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+  margin: 0;
+}
+
+.tactics-preview-details div {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #283746;
+  border-radius: 10px;
+  background: #151f2a;
+}
+
+.tactics-preview-details dt {
+  margin-bottom: 4px;
+  color: #9aabba;
+  font-size: 9px;
+}
+
+.tactics-preview-details dd {
+  margin: 0;
+  color: #f3f6fa;
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.tactics-preview-summary {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+}
+
+.tactics-preview-sidebar {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tactics-preview-note,
+.tactics-preview-legacy {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #334455;
+  border-radius: 10px;
+  background: #151f2a;
+  color: #cfdae4;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.tactics-preview-legacy {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  min-height: 210px;
+}
+
+.tactics-preview-legacy strong { color: #f6d88c; }
+.tactics-preview-legacy span { color: #c1ceda; }
+
+.tactics-preview-roster {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: 0;
+  overflow: hidden;
+  padding-top: 13px;
+  border-top: 1px solid #273543;
+}
+
+.tactics-preview-roster h3 {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px;
+  color: #f2f6fa;
+  font-size: 12px;
+}
+
+.tactics-preview-roster h3 span {
+  color: #9aabba;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.tactics-preview-roster-list {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0,1fr);
+  gap: 7px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1px 5px 1px 1px;
+}
+
+.tactics-preview-roster-player {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid #283746;
+  border-radius: 10px;
+  background: #151f2a;
+}
+
+.tactics-preview-roster-avatar {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #3c5266;
+  border-radius: 50%;
+  background: #1d5d9b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.tactics-preview-roster-player > div {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.tactics-preview-roster-player strong {
+  overflow: hidden;
+  color: #edf3f8;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tactics-preview-roster-player small {
+  overflow: hidden;
+  color: #9aabba;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tactics-preview-potential {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  color: #b8c9d8;
+  font-size: 8px;
+}
+
+.tactics-preview-potential b {
+  color: #91dbb0;
+  font-weight: 800;
+}
+
+.tactics-preview-potential-track {
+  display: block;
+  width: min(100%,150px);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #2b3c4c;
+}
+
+.tactics-preview-potential-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#56c98a,#f3b331);
+}
+
+.tactics-preview-no-photo-label { color: #f0c66f !important; }
+
+.tactics-preview-no-photo-label button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #9ed7ff;
+  font: inherit;
+  font-weight: 750;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tactics-preview-privacy-note {
+  margin: 0;
+  padding-top: 12px;
+  color: #b7c8d6;
+  font-size: 9px;
+}
+
+.tactics-preview-footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid #273543;
+  background: #111a24;
+}
+
+.tactics-export-potential-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: auto;
+  color: #d7e2ec;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tactics-export-potential-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #55d08a;
+}
+
+@media (max-width: 600px) {
+  .tactics-preview-header { padding: 15px 15px 12px; }
+  .tactics-preview-body {
+    overflow-y: auto;
+    max-height: none;
+    padding: 14px;
+  }
+  .tactics-preview-main {
+    height: auto;
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+  .tactics-preview-pitch {
+    width: min(72vw,280px);
+    height: auto;
+    aspect-ratio: .64;
+  }
+  .tactics-preview-sidebar { min-height: 0; }
+  .tactics-preview-roster { overflow: visible; }
+  .tactics-preview-roster-list {
+    flex: 0 0 auto;
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+  .tactics-preview-details { width: 100%; }
+  .tactics-preview-roster-list { grid-template-columns: 1fr; }
+  .tactics-preview-footer { justify-content: center; }
+  .tactics-export-potential-option { margin-right: 0; }
+  .tactics-preview-footer { padding: 10px 14px; }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  dialog.tactics-preview-dialog,
+  dialog.tactics-preview-dialog * { visibility: visible !important; }
+  dialog.tactics-preview-dialog {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #17212b !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .tactics-preview-header { padding: 10px 0; }
+  .tactics-preview-body { max-height: none !important; overflow: visible !important; }
+  .tactics-preview-main { height: auto !important; }
+  .tactics-preview-sidebar { min-height: 0 !important; }
+  .tactics-preview-roster,
+  .tactics-preview-roster-list { overflow: visible !important; }
+  .tactics-preview-roster-list { flex: 0 0 auto !important; }
+  .tactics-preview-footer,
+  .tactics-preview-header .dialog-close,
+  .tactics-preview-privacy-note { display: none !important; }
+  .tactics-preview-roster-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+body[data-page="tactics"] .main-shell {
+  background: var(--tactics-bg);
+}
+
+body[data-page="tactics"] .topbar {
+  border-color: #1d2732;
+  background: #0e151d;
+}
+
+body[data-page="tactics"] .page-heading .eyebrow,
+body[data-page="tactics"] .page-heading p {
+  color: #a4b1bf;
+}
+
+body[data-page="tactics"] .page-heading h1 {
+  color: #f3f6f9;
+}
+
+body[data-page="tactics"] .page-content {
+  width: 100%;
+  max-width: 1280px;
+  padding: 18px 22px 110px;
+}
+
+body[data-page="tactics"] .tactics-workspace {
+  display: grid;
+  width: 100%;
+  max-width: 1320px;
+  gap: 16px;
+  margin: 0 auto;
+  color: #edf2f7;
+}
+
+body[data-page="tactics"] .tactics-board-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+body[data-page="tactics"] .tactics-board-heading h2 {
+  margin: 3px 0;
+  color: #f4f7fa;
+  font-size: 21px;
+  font-weight: 850;
+}
+
+body[data-page="tactics"] .tactics-board-heading p {
+  margin: 0;
+  color: var(--tactics-muted);
+  font-size: 12px;
+}
+
+body[data-page="tactics"] .tactics-board-kicker {
+  color: #79c99d;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+body[data-page="tactics"] .tactics-save-button {
+  min-height: 40px;
+  border-color: #31a269;
+  background: #16834f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+body[data-page="tactics"] .tactics-board-topbar {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid #202b36;
+  border-radius: 12px;
+  background: #111923;
+}
+
+body[data-page="tactics"] .tactics-view-tabs {
+  display: flex;
+  min-width: 0;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #0d141c;
+}
+
+body[data-page="tactics"] .tactics-view-tabs button {
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #a7b3c0;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+body[data-page="tactics"] .tactics-view-tabs button.active {
+  background: #293543;
+  color: #fff;
+  box-shadow: 0 1px 5px rgba(0,0,0,.24);
+}
+
+body[data-page="tactics"] .tactics-board-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body[data-page="tactics"] .tactics-board-zoom button,
+body[data-page="tactics"] .tactics-fullscreen-button {
+  display: grid;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #2b3744;
+  border-radius: 9px;
+  background: #1a2530;
+  color: #edf2f7;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+body[data-page="tactics"] .tactics-board-zoom button:disabled {
+  color: #657280;
+  cursor: not-allowed;
+}
+
+body[data-page="tactics"] .tactics-board-zoom > span {
+  min-width: 39px;
+  color: #b6c1cc;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+body[data-page="tactics"] .tactics-fullscreen-button {
+  font-size: 19px;
+}
+
+body[data-page="tactics"] .tactics-settings {
+  border: 1px solid #202b36;
+  border-radius: 11px;
+  background: #111923;
+}
+
+body[data-page="tactics"] .tactics-settings > summary,
+body[data-page="tactics"] .tactics-saved-plans > summary {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  color: #e6edf4;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  list-style: disclosure-closed;
+}
+
+body[data-page="tactics"] .tactics-settings[open] > summary,
+body[data-page="tactics"] .tactics-saved-plans[open] > summary {
+  border-bottom: 1px solid #202b36;
+  list-style: disclosure-open;
+}
+
+body[data-page="tactics"] .tactics-settings > summary span {
+  margin-left: auto;
+  color: #94a3b2;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+body[data-page="tactics"] .tactics-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+  padding: 12px;
+}
+
+body[data-page="tactics"] .tactics-settings-grid .field {
+  color: #c4ced8;
+  font-size: 11px;
+}
+
+body[data-page="tactics"] .tactics-settings-grid .filter-select,
+body[data-page="tactics"] .tactics-player-control .filter-select {
+  min-height: 40px;
+  border: 1px solid #344250;
+  border-radius: 9px;
+  background: #0d151e;
+  color: #e9eff5;
+  font-size: 12px;
+}
+
+body[data-page="tactics"] .tactics-opponent-toggle {
+  min-height: 40px;
+  border-color: #344250;
+  background: #1a2530;
+  color: #e9eff5;
+  font-size: 11px;
+}
+
+body[data-page="tactics"] .tactics-board-main {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+
+body[data-page="tactics"] .tactics-pitch-stage {
+  position: relative;
+  display: grid;
+  width: min(100%, 560px);
+  aspect-ratio: .70;
+  justify-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #14251b;
+  box-shadow: 0 14px 35px rgba(0,0,0,.32);
+}
+
+body[data-page="tactics"] .tactics-pitch-stage.pitch-view-top,
+body[data-page="tactics"] .tactics-pitch-stage.pitch-view-bottom {
+  aspect-ratio: 1.4;
+}
+
+body[data-page="tactics"] #tactics-pitch {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,.85);
+  border-radius: 10px;
+  outline: 1px solid rgba(255,255,255,.15);
+  background: repeating-linear-gradient(0deg, #237740 0 7.7%, #2a8249 7.7% 15.4%);
+  touch-action: none;
+}
+
+body[data-page="tactics"] #tactics-pitch::before {
+  z-index: 0;
+  inset: 3.5%;
+  border: 1px solid rgba(255,255,255,.86);
+  pointer-events: none;
+}
+
+body[data-page="tactics"] #tactics-pitch::after {
+  z-index: 1;
+  left: 3.5%;
+  right: 3.5%;
+  height: 1px;
+  background: rgba(255,255,255,.88);
+  pointer-events: none;
+}
+
+body[data-page="tactics"] #tactics-pitch.pitch-top-half,
+body[data-page="tactics"] #tactics-pitch.pitch-bottom-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+}
+
+body[data-page="tactics"] #tactics-pitch.pitch-top-half {
+  top: 0;
+}
+
+body[data-page="tactics"] #tactics-pitch.pitch-bottom-half {
+  bottom: 0;
+}
+
+body[data-page="tactics"] .pitch-center {
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 21%;
+  height: auto;
+  aspect-ratio: 1;
+  border-color: rgba(255,255,255,.85);
+}
+
+body[data-page="tactics"] .pitch-box,
+body[data-page="tactics"] .pitch-goal,
+body[data-page="tactics"] .pitch-penalty-arc {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  border: 1px solid rgba(255,255,255,.86);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+body[data-page="tactics"] .pitch-box {
+  width: 56%;
+  height: 18%;
+}
+
+body[data-page="tactics"] .pitch-box-top {
+  top: 3.5%;
+  border-top: 0;
+}
+
+body[data-page="tactics"] .pitch-box-bottom {
+  bottom: 3.5%;
+  border-bottom: 0;
+}
+
+body[data-page="tactics"] .pitch-goal {
+  width: 18%;
+  height: 3%;
+  border-color: rgba(255,255,255,.9);
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.28) 0 2px, transparent 2px 4px);
+}
+
+body[data-page="tactics"] .pitch-goal-top {
+  top: 0;
+}
+
+body[data-page="tactics"] .pitch-goal-bottom {
+  bottom: 0;
+}
+
+body[data-page="tactics"] .pitch-penalty-arc {
+  width: 28%;
+  height: 7%;
+  border-color: rgba(255,255,255,.86);
+}
+
+body[data-page="tactics"] .pitch-penalty-arc-top {
+  top: 17%;
+  border-top: 0;
+  border-radius: 0 0 50% 50%;
+}
+
+body[data-page="tactics"] .pitch-penalty-arc-bottom {
+  bottom: 17%;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+
+body[data-page="tactics"] .tactics-drawing-layer {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+body[data-page="tactics"] .tactics-tool-select .tactics-drawing-layer {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+body[data-page="tactics"] .tactics-drawing-group {
+  cursor: grab;
+  touch-action: none;
+}
+
+body[data-page="tactics"] .tactics-drawing-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12px;
+  pointer-events: stroke;
+  vector-effect: non-scaling-stroke;
+}
+
+body[data-page="tactics"] .tactics-area-hit,
+body[data-page="tactics"] .tactics-point-hit {
+  fill: rgba(255,255,255,.001);
+  stroke: transparent;
+  pointer-events: all;
+}
+
+body[data-page="tactics"] .tactics-drawing-group.is-selected .tactics-drawing {
+  filter: drop-shadow(0 0 1px #fff);
+}
+
+body[data-page="tactics"] .tactics-edit-handle {
+  fill: #fff;
+  stroke: #f1a20c;
+  stroke-width: .7;
+  cursor: move;
+  pointer-events: all;
+  vector-effect: non-scaling-stroke;
+}
+
+body[data-page="tactics"] .tactics-drawing-layer marker path {
+  fill: currentColor;
+}
+
+body[data-page="tactics"] .tactics-step-number {
+  pointer-events: none;
+}
+
+body[data-page="tactics"] .tactics-step-number circle {
+  fill: #f3b331;
+  stroke: #fff;
+  stroke-width: .55;
+  vector-effect: non-scaling-stroke;
+}
+
+body[data-page="tactics"] .tactics-step-number text {
+  fill: #17212b;
+  font-size: 2.4px;
+  font-weight: 900;
+  text-anchor: middle;
+}
+
+body[data-page="tactics"] .tactics-drawing-group.is-animation-active .tactics-step-number circle {
+  fill: #fff;
+  stroke: #f1a20c;
+  stroke-width: 1;
+}
+
+body[data-page="tactics"] .tactics-drawing-group.is-animation-active .tactics-step-number text {
+  fill: #115c39;
+}
+
+body[data-page="tactics"] .tactics-drawing {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: .8;
+  vector-effect: non-scaling-stroke;
+}
+
+body[data-page="tactics"] .tactics-run {
+  color: #f4f8ff;
+  stroke: #f4f8ff;
+  stroke-dasharray: 2 1.4;
+}
+
+body[data-page="tactics"] .tactics-pass {
+  color: #f9d66b;
+  stroke: #f9d66b;
+}
+
+body[data-page="tactics"] .tactics-shot {
+  color: #ff7468;
+  stroke: #ff7468;
+  stroke-width: 1.1;
+}
+
+body[data-page="tactics"] .tactics-dribble {
+  color: #73d99a;
+  stroke: #73d99a;
+  stroke-dasharray: 1.2 1;
+}
+
+body[data-page="tactics"] .tactics-pen {
+  stroke: #f8f6ea;
+  stroke-width: .65;
+}
+
+body[data-page="tactics"] .tactics-area {
+  fill: rgba(255,210,77,.18);
+  stroke: #ffd45e;
+  stroke-dasharray: 1.5 1;
+}
+
+body[data-page="tactics"] .tactics-equipment circle {
+  fill: #ffbf3f;
+  stroke: #fff2c6;
+  stroke-width: .5;
+}
+
+body[data-page="tactics"] .tactics-equipment text {
+  fill: #18251c;
+  font-size: 2.4px;
+  text-anchor: middle;
+}
+
+body[data-page="tactics"] .pitch-player {
+  z-index: 4;
+  align-items: center;
+  justify-content: center;
+}
+
+body[data-page="tactics"] .player-token,
+body[data-page="tactics"] .opponent-token {
+  display: grid;
+  width: clamp(42px, 6vw, 52px);
+  min-height: 0;
+  height: clamp(42px, 6vw, 52px);
+  place-items: center;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff, #dce2e8 70%);
+  color: #18212b;
+  box-shadow: 0 2px 5px rgba(0,0,0,.45), inset 0 -2px 3px rgba(0,0,0,.12);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: grab;
+  touch-action: none;
+}
+
+body[data-page="tactics"] .player-token.goalkeeper {
+  border-color: #ffd66d;
+  background: radial-gradient(circle at 34% 28%, #ffdc72, #dc9a1f 75%);
+}
+
+body[data-page="tactics"] .pitch-player .player-token {
+  position: relative;
+  overflow: visible;
+}
+
+body[data-page="tactics"] .tactics-player-photo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff, #dce2e8 70%);
+  color: #18212b;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+body[data-page="tactics"] .player-token.goalkeeper .tactics-player-photo:not(.has-photo) {
+  background: radial-gradient(circle at 34% 28%, #ffdc72, #dc9a1f 75%);
+}
+
+body[data-page="tactics"] .tactics-jersey-number {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  z-index: 1;
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  border-radius: 11px;
+  background: #102033;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+
+body[data-page="tactics"] .pitch-player-label {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  width: max-content;
+  max-width: 128px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,.7);
+}
+
+body[data-page="tactics"] .pitch-player-label strong {
+  display: flex;
+  max-width: 128px;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 6px;
+  background: rgba(5,18,14,.94);
+  color: #fff;
+  line-height: 1.3;
+  box-shadow: 0 2px 5px rgba(0,0,0,.32);
+}
+
+body[data-page="tactics"] .pitch-player-position {
+  flex: 0 0 auto;
+  color: #ffe083;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+body[data-page="tactics"] .pitch-player-name {
+  min-width: 0;
+  max-width: 94px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+}
+
+body[data-page="tactics"] .pitch-player-position,
+body[data-page="tactics"] .pitch-player-name {
+  white-space: nowrap;
+}
+
+body[data-page="tactics"] .pitch-player-position {
+  overflow: hidden;
+  max-width: 52px;
+  text-overflow: ellipsis;
+}
+
+body[data-page="tactics"] .pitch-player-label.align-left {
+  left: 0;
+  transform: none;
+  text-align: left;
+}
+
+body[data-page="tactics"] .pitch-player-label.align-right {
+  right: 0;
+  left: auto;
+  transform: none;
+  text-align: right;
+}
+
+body[data-page="tactics"] .opponent-token {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%,-50%);
+  border-color: #fff;
+  background: radial-gradient(circle at 34% 28%, #ff5b67, #bd1236 75%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+body[data-page="tactics"] .opponent-token.goalkeeper {
+  background: radial-gradient(circle at 34% 28%, #d2d7de, #657181 75%);
+}
+
+body[data-page="tactics"] .pitch-player-remove {
+  top: -3px;
+  right: -7px;
+  z-index: 2;
+  width: 19px;
+  height: 19px;
+  border-color: #fff;
+  background: #d0343f;
+  font-size: 13px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="tactics"] .pitch-player-remove {
+    opacity: 0;
+    transform: scale(.85);
+    transition: opacity .16s ease, transform .16s ease;
+  }
+
+  body[data-page="tactics"] .pitch-player:hover .pitch-player-remove,
+  body[data-page="tactics"] .pitch-player:focus-within .pitch-player-remove {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+body[data-page="tactics"] .ball-marker {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%,-50%);
+  font-size: 16px;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.55));
+  pointer-events: none;
+}
+
+body[data-page="tactics"] .tactics-animation-marker {
+  position: absolute;
+  z-index: 8;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #f3b331;
+  color: #17212b;
+  box-shadow: 0 2px 8px rgba(0,0,0,.45), 0 0 0 3px rgba(243,179,49,.28);
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+}
+
+body[data-page="tactics"] .tactics-animation-marker.runner {
+  width: 22px;
+  height: 22px;
+  border-color: #f1a20c;
+  background: #fff;
+  color: #173c5b;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+body[data-page="tactics"] .tactics-own-side-empty {
+  position: absolute;
+  z-index: 2;
+  top: 76%;
+  left: 50%;
+  display: grid;
+  width: min(78%, 300px);
+  gap: 4px;
+  padding: 9px 12px;
+  border: 1px dashed rgba(255,255,255,.48);
+  border-radius: 11px;
+  background: rgba(8,31,17,.62);
+  text-align: center;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+
+body[data-page="tactics"] .tactics-own-side-empty strong {
+  color: #fff;
+  font-size: 13px;
+}
+
+body[data-page="tactics"] .tactics-own-side-empty span {
+  color: #d3e6d9;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+body[data-page="tactics"] .tactics-team-import {
+  display: flex;
+  width: min(100%, 560px);
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 1px solid #263341;
+  border-radius: 10px;
+  background: #111923;
+}
+
+body[data-page="tactics"] .tactics-team-count {
+  color: #d5dee7;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+body[data-page="tactics"] .tactics-team-count b {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: #263745;
+  color: #e8f4ec;
+  font-size: 10px;
+}
+
+body[data-page="tactics"] .tactics-team-import .filter-select {
+  min-width: 0;
+  min-height: 34px;
+  flex: 1;
+  padding: 5px 8px;
+  border-color: #344250;
+  background: #0d151e;
+  color: #e9eff5;
+  font-size: 10px;
+}
+
+body[data-page="tactics"] .tactics-no-lineup {
+  margin-left: auto;
+  color: #98a6b4;
+  font-size: 10px;
+}
+
+body[data-page="tactics"] .tactics-team-import .button {
+  min-height: 32px;
+  min-width: 64px;
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border-color: #3a4b59;
+  background: #1a2530;
+  color: #e3ebf2;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+body[data-page="tactics"] .tactics-player-control {
+  display: flex;
+  width: min(100%, 560px);
+  align-items: center;
+  gap: 7px;
+}
+
+body[data-page="tactics"] .tactics-player-control .filter-select {
+  flex: 1;
+  min-width: 0;
+}
+
+body[data-page="tactics"] .tactics-player-control .button {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body[data-page="tactics"] .tactics-player-control .button-primary {
+  border-color: #22955a;
+  background: #16864f;
+  color: #fff;
+}
+
+body[data-page="tactics"] .tactics-animation-button:not(:disabled) {
+  border-color: #b67a0b;
+  background: #f3b331;
+  color: #17212b;
+}
+
+body[data-page="tactics"] .tactics-tool-dock {
+  display: flex;
+  width: min(100%, 560px);
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid #263341;
+  border-radius: 13px;
+  background: #111923;
+  scrollbar-width: none;
+}
+
+body[data-page="tactics"] .tactics-tool-dock::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-page="tactics"] .tactics-tool-dock button {
+  display: grid;
+  min-width: 52px;
+  min-height: 54px;
+  flex: 1 0 52px;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #a8b4c1;
+}
+
+body[data-page="tactics"] .tactics-tool-dock button > span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+body[data-page="tactics"] .tactics-tool-dock button small {
+  color: inherit;
+  font-size: 9px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+body[data-page="tactics"] .tactics-tool-dock button.active {
+  background: #f1a20c;
+  color: #17212b;
+  box-shadow: 0 3px 9px rgba(0,0,0,.2);
+}
+
+body[data-page="tactics"] .tactics-board-footer {
+  display: flex;
+  width: min(100%, 560px);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body[data-page="tactics"] .tactics-board-footer > span {
+  color: #8593a2;
+  font-size: 10px;
+}
+
+body[data-page="tactics"] .tactics-board-footer .button {
+  min-height: 36px;
+  border-color: #394755;
+  background: #17212c;
+  color: #d7dfe7;
+  font-size: 10px;
+}
+
+body[data-page="tactics"] .tactics-saved-plans {
+  border: 1px solid #202b36;
+  border-radius: 11px;
+  background: #111923;
+  transition: border-color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+
+body[data-page="tactics"] .tactics-saved-plans > summary {
+  min-height: 52px;
+  list-style: none;
+  user-select: none;
+}
+
+body[data-page="tactics"] .tactics-saved-plans > summary::-webkit-details-marker {
+  display: none;
+}
+
+body[data-page="tactics"] .tactics-saved-plans > summary:hover {
+  background: #17232e;
+}
+
+body[data-page="tactics"] .tactics-saved-plans > summary:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid rgba(115,217,154,.65);
+  outline-offset: -3px;
+}
+
+body[data-page="tactics"] .tactics-saved-plans-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #315143;
+  border-radius: 9px;
+  background: #183428;
+  color: #81d8a4;
+}
+
+body[data-page="tactics"] .tactics-saved-plans-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+body[data-page="tactics"] .tactics-saved-plans-label {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+body[data-page="tactics"] .tactics-saved-plans-count {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: 1px solid #2c3c4b;
+  border-radius: 999px;
+  background: #18232e;
+  color: #aab8c6;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+body[data-page="tactics"] .tactics-saved-plans-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: #82d7a4;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+body[data-page="tactics"] .tactics-saved-plans-action svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transition: transform .16s ease;
+}
+
+body[data-page="tactics"] .tactics-saved-plans[open] > summary .tactics-saved-plans-action svg {
+  transform: rotate(180deg);
+}
+
+body[data-page="tactics"] .tactics-saved-plans[open] {
+  border-color: #315a46;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+
+body[data-page="tactics"] .tactics-saved-plans .panel {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 11px 11px;
+  background: #111923;
+  color: #edf2f7;
+  box-shadow: none;
+}
+
+body[data-page="tactics"] .tactics-workspace button:focus-visible,
+body[data-page="tactics"] .tactics-workspace select:focus-visible,
+body[data-page="tactics"] .tactics-workspace summary:focus-visible {
+  outline: 3px solid rgba(115,217,154,.55);
+  outline-offset: 2px;
+}
+
+body[data-page="tactics"] #tactics-workspace:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: 14px;
+  overflow: auto;
+  background: var(--tactics-bg);
+}
+
+body[data-page="tactics"] #tactics-workspace:fullscreen .tactics-pitch-stage {
+  width: min(70vw, 560px);
+  max-height: 74dvh;
+}
+
+@media (min-width: 1100px) {
+  body[data-page="tactics"] .tactics-board-main {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    justify-items: stretch;
+    gap: 14px 22px;
+  }
+
+  body[data-page="tactics"] .tactics-pitch-stage {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    justify-self: center;
+  }
+
+  body[data-page="tactics"] .tactics-team-import,
+  body[data-page="tactics"] .tactics-player-control,
+  body[data-page="tactics"] .tactics-tool-dock,
+  body[data-page="tactics"] .tactics-board-footer {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+  }
+
+  body[data-page="tactics"] .tactics-team-import {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  body[data-page="tactics"] .tactics-team-count,
+  body[data-page="tactics"] .tactics-team-import .filter-select {
+    flex-basis: 100%;
+  }
+
+  body[data-page="tactics"] .tactics-player-control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+
+  body[data-page="tactics"] .tactics-tool-dock {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+    overflow: visible;
+  }
+
+  body[data-page="tactics"] .tactics-tool-dock button {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  body[data-page="tactics"] .tactics-board-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="tactics"] .topbar {
+    display: none;
+  }
+
+  body[data-page="tactics"] .main-shell {
+    min-height: 100dvh;
+  }
+
+  body[data-page="tactics"] .page-content {
+    max-width: none;
+    padding: 7px 10px 104px;
+  }
+
+  body[data-page="tactics"] .tactics-workspace {
+    gap: 8px;
+  }
+
+  body[data-page="tactics"] .tactics-board-heading {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  body[data-page="tactics"] .tactics-board-heading h2 {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  body[data-page="tactics"] .tactics-board-kicker,
+  body[data-page="tactics"] .tactics-board-heading p {
+    display: none;
+  }
+
+  body[data-page="tactics"] .tactics-save-button {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+
+  body[data-page="tactics"] .tactics-board-topbar {
+    position: sticky;
+    z-index: 8;
+    top: 0;
+    min-height: 42px;
+  }
+
+  body[data-page="tactics"] .tactics-view-tabs {
+    flex: 1;
+    justify-content: space-around;
+  }
+
+  body[data-page="tactics"] .tactics-view-tabs button {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  body[data-page="tactics"] .tactics-board-zoom button,
+  body[data-page="tactics"] .tactics-fullscreen-button {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+  }
+
+  body[data-page="tactics"] .tactics-board-zoom > span {
+    display: none;
+  }
+
+  body[data-page="tactics"] .tactics-settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="tactics"] .tactics-pitch-stage {
+    width: min(100%, 560px);
+    max-height: 78dvh;
+  }
+
+  body[data-page="tactics"] .player-token,
+  body[data-page="tactics"] .opponent-token {
+    width: clamp(38px, 8vw, 48px);
+    height: clamp(38px, 8vw, 48px);
+  }
+
+  body[data-page="tactics"] .pitch-player-label {
+    max-width: 112px;
+  }
+
+  body[data-page="tactics"] .pitch-player-label strong {
+    max-width: 112px;
+  }
+
+  body[data-page="tactics"] .pitch-player-name {
+    max-width: 78px;
+    font-size: 10px;
+  }
+
+  body[data-page="tactics"] .tactics-player-control .filter-select {
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  body[data-page="tactics"] .tactics-player-control .button {
+    min-height: 42px;
+    font-size: 12px;
+  }
+
+  body[data-page="tactics"] .tactics-tool-dock {
+    position: sticky;
+    z-index: 8;
+    bottom: 73px;
+    justify-content: flex-start;
+  }
+
+  body[data-page="tactics"] .tactics-tool-dock button {
+    min-height: 56px;
+  }
+
+  body[data-page="tactics"] .tactics-board-footer > span {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 420px) {
+  body[data-page="tactics"] .page-content {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  body[data-page="tactics"] .tactics-view-tabs button {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  body[data-page="tactics"] .tactics-settings-grid {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  body[data-page="tactics"] .tactics-board-topbar {
+    gap: 4px;
+    padding: 3px;
+  }
+
+  body[data-page="tactics"] .tactics-fullscreen-button {
+    width: 30px;
+    min-width: 30px;
+  }
+}
+  </style>
+</head>
+<body class="logged-out" data-page="tactics">
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-shell">
+      <header class="login-brand">
+        <span class="login-brand-mark" aria-hidden="true">⚽</span>
+        <h1 id="login-title" data-auth-copy="title">ห้องเรียนฟุตบอล</h1>
+        <p data-auth-copy="tagline">จัดการอคาเดมีครบในที่เดียว</p>
+      </header>
+      <div class="login-card">
+        <div class="auth-language" role="group" aria-label="ภาษา / Language">
+          <button type="button" class="active" data-auth-language="th" aria-pressed="true">ไทย</button>
+          <button type="button" data-auth-language="en" aria-pressed="false">English</button>
+        </div>
+        <div class="auth-mode" id="auth-mode" role="group" aria-label="บัญชีผู้ใช้">
+          <button type="button" class="active" data-auth-mode="sign-in" aria-pressed="true" data-auth-copy="signInTab">เข้าสู่ระบบ</button>
+          <button type="button" data-auth-mode="sign-up" aria-pressed="false" data-auth-copy="signUpTab">สมัครใหม่</button>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label class="auth-field" id="auth-email-field"><span data-auth-copy="email">อีเมล</span><input type="email" name="email" autocomplete="email" placeholder="coach@email.com" required></label>
+          <label class="auth-field" id="auth-password-field">
+            <span data-auth-copy="password">รหัสผ่าน</span>
+            <span class="auth-password-wrap">
+              <input id="auth-password" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="รหัสผ่าน" required>
+              <button type="button" class="auth-password-toggle" data-action="toggle-password" aria-label="แสดงรหัสผ่าน">◉</button>
+            </span>
+          </label>
+          <label class="auth-field" id="auth-confirm-field" hidden><span data-auth-copy="confirmPassword">ยืนยันรหัสผ่าน</span><input id="auth-confirm-password" type="password" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="ยืนยันรหัสผ่าน"></label>
+          <button type="button" class="auth-forgot" data-action="forgot-password" data-auth-copy="forgot">ลืมรหัสผ่าน?</button>
+          <p class="form-message" id="auth-message" role="status"></p>
+          <button type="submit" class="button button-primary auth-submit" id="auth-submit" data-auth-copy="signInButton">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-labelledby="more-menu-title" aria-hidden="true">
+      <div class="more-menu-header">
+        <div class="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">⚽</span>
+          <span class="sidebar-brand-copy"><strong id="more-menu-title">ห้องเรียนฟุตบอล</strong><small>ACADEMY MANAGER</small></span>
+        </div>
+        <button type="button" class="icon-button sidebar-close" data-more-open aria-label="ปิดเมนู" aria-expanded="false">×</button>
+      </div>
+      <div class="academy-switcher">
+        <span class="academy-avatar">A</span>
+        <span><small>อคาเดมีของคุณ</small><strong data-academy-name>อคาเดมีของฉัน</strong></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="เมนูเพิ่มเติม"></nav>
+      <div class="sidebar-footer">
+        <span class="storage-dot"></span>
+        <button type="button" class="storage-status" id="storage-status" data-action="retry-save">เชื่อมต่อฐานข้อมูลแล้ว</button>
+        <button type="button" class="icon-button" data-page="settings" aria-label="ตั้งค่า">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button type="button" class="icon-button mobile-menu" id="mobile-menu" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="page-heading">
+          <div class="eyebrow" id="page-eyebrow">ภาพรวม</div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">ภาพรวมการฝึกซ้อมและการจัดการอคาเดมี</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="profile-menu-wrap">
+            <button type="button" class="profile-button topbar-academy-pill" id="profile-button" aria-label="เมนูบัญชี" aria-haspopup="true" aria-expanded="false">
+              <span class="profile-avatar" data-manager-initial>🏆</span>
+              <span class="profile-name" data-academy-name>อคาเดมีของฉัน</span>
+              <span class="topbar-role-badge" id="topbar-role-badge"></span>
+              <span class="chevron">⌄</span>
+            </button>
+            <div class="profile-menu" id="profile-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-page="settings">ตั้งค่าโปรไฟล์</button>
+              <button type="button" role="menuitem" data-action="sign-out">ออกจากระบบ</button>
+            </div>
+          </div>
+          <button type="button" class="icon-button topbar-utility topbar-search-btn" data-action="open-global-search" aria-label="ค้นหานักเตะ" title="ค้นหานักเตะ (⌘K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-add-btn" id="top-add" aria-label="เพิ่มรายการ" title="เพิ่มรายการ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility" data-page="settings" aria-label="ตั้งค่า" title="ตั้งค่าโปรไฟล์">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.11H21a2 2 0 1 1 0 4h-.09c-.63.09-1.14.51-1.51 1.11Z"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-signout-btn" data-action="sign-out" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+          <label class="global-search" hidden aria-hidden="true">
+            <input id="global-search" type="search" placeholder="ค้นหานักเตะ..." aria-label="ค้นหานักเตะ">
+          </label>
+        </div>
+      </header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <main id="parent-portal" class="parent-portal" aria-live="polite"></main>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <dialog class="dialog search-modal-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="search-modal-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="global-search-modal-input" type="search" placeholder="ค้นหา ชื่อ, ชื่อเล่น, รุ่น, ตำแหน่ง..." aria-label="ค้นหานักเตะ" autocomplete="off">
+      <button type="button" class="search-modal-close" data-close-dialog>ปิด</button>
+    </div>
+    <h2 id="search-dialog-title" class="sr-only">ค้นหานักเตะ</h2>
+    <div id="global-search-results" class="search-modal-results"></div>
+  </dialog>
+  <dialog class="dialog" id="record-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow" id="dialog-eyebrow">จัดการข้อมูล</p><h2 id="dialog-title">เพิ่มรายการ</h2><p id="dialog-description"></p></div>
+      <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="ปิด">×</button>
+    </div>
+    <form id="record-form" class="form-grid"></form>
+  </dialog>
+  <dialog class="dialog dialog-small" id="pin-dialog" aria-labelledby="pin-title">
+    <div class="dialog-header"><div><p class="eyebrow">ความเป็นส่วนตัว</p><h2 id="pin-title">ปลดล็อกแอป</h2><p>PIN เป็นเพียงการล็อกหน้าจอ ข้อมูลในเบราว์เซอร์ไม่ได้เข้ารหัส</p></div></div>
+    <form id="pin-form" class="form-grid">
+      <label class="field"><span>PIN 4–8 หลัก</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="current-password"></label>
+      <button class="button button-primary" type="submit">ปลดล็อก</button>
+      <p class="form-message" id="pin-message" role="status"></p>
+    </form>
+  </dialog>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform-loader.js" defer></script>
+  <script src="app.js" defer></script>
+  <script id="page-tactics-js">
+window.ACADEMY_PAGE_ROUTE = "tactics";
+// Page entry for tactics. Shared app logic is in app.js.
+  </script>
+</body>
+</html>

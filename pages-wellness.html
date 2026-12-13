@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3477">
+  <meta name="description" content="จัดการอคาเดมีฟุตบอลของคุณในที่เดียว">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>ห้องเรียนฟุตบอล · Academy Manager</title>
+    <style id="page-wellness-css">
+/* wellness page styles */
+body[data-page="wellness"] { --page-route: "wellness"; }
+  </style>
+</head>
+<body class="logged-out" data-page="wellness">
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-shell">
+      <header class="login-brand">
+        <span class="login-brand-mark" aria-hidden="true">⚽</span>
+        <h1 id="login-title" data-auth-copy="title">ห้องเรียนฟุตบอล</h1>
+        <p data-auth-copy="tagline">จัดการอคาเดมีครบในที่เดียว</p>
+      </header>
+      <div class="login-card">
+        <div class="auth-language" role="group" aria-label="ภาษา / Language">
+          <button type="button" class="active" data-auth-language="th" aria-pressed="true">ไทย</button>
+          <button type="button" data-auth-language="en" aria-pressed="false">English</button>
+        </div>
+        <div class="auth-mode" id="auth-mode" role="group" aria-label="บัญชีผู้ใช้">
+          <button type="button" class="active" data-auth-mode="sign-in" aria-pressed="true" data-auth-copy="signInTab">เข้าสู่ระบบ</button>
+          <button type="button" data-auth-mode="sign-up" aria-pressed="false" data-auth-copy="signUpTab">สมัครใหม่</button>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label class="auth-field" id="auth-email-field"><span data-auth-copy="email">อีเมล</span><input type="email" name="email" autocomplete="email" placeholder="coach@email.com" required></label>
+          <label class="auth-field" id="auth-password-field">
+            <span data-auth-copy="password">รหัสผ่าน</span>
+            <span class="auth-password-wrap">
+              <input id="auth-password" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="รหัสผ่าน" required>
+              <button type="button" class="auth-password-toggle" data-action="toggle-password" aria-label="แสดงรหัสผ่าน">◉</button>
+            </span>
+          </label>
+          <label class="auth-field" id="auth-confirm-field" hidden><span data-auth-copy="confirmPassword">ยืนยันรหัสผ่าน</span><input id="auth-confirm-password" type="password" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="ยืนยันรหัสผ่าน"></label>
+          <button type="button" class="auth-forgot" data-action="forgot-password" data-auth-copy="forgot">ลืมรหัสผ่าน?</button>
+          <p class="form-message" id="auth-message" role="status"></p>
+          <button type="submit" class="button button-primary auth-submit" id="auth-submit" data-auth-copy="signInButton">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-labelledby="more-menu-title" aria-hidden="true">
+      <div class="more-menu-header">
+        <div class="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">⚽</span>
+          <span class="sidebar-brand-copy"><strong id="more-menu-title">ห้องเรียนฟุตบอล</strong><small>ACADEMY MANAGER</small></span>
+        </div>
+        <button type="button" class="icon-button sidebar-close" data-more-open aria-label="ปิดเมนู" aria-expanded="false">×</button>
+      </div>
+      <div class="academy-switcher">
+        <span class="academy-avatar">A</span>
+        <span><small>อคาเดมีของคุณ</small><strong data-academy-name>อคาเดมีของฉัน</strong></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="เมนูเพิ่มเติม"></nav>
+      <div class="sidebar-footer">
+        <span class="storage-dot"></span>
+        <button type="button" class="storage-status" id="storage-status" data-action="retry-save">เชื่อมต่อฐานข้อมูลแล้ว</button>
+        <button type="button" class="icon-button" data-page="settings" aria-label="ตั้งค่า">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button type="button" class="icon-button mobile-menu" id="mobile-menu" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="page-heading">
+          <div class="eyebrow" id="page-eyebrow">ภาพรวม</div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">ภาพรวมการฝึกซ้อมและการจัดการอคาเดมี</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="profile-menu-wrap">
+            <button type="button" class="profile-button topbar-academy-pill" id="profile-button" aria-label="เมนูบัญชี" aria-haspopup="true" aria-expanded="false">
+              <span class="profile-avatar" data-manager-initial>🏆</span>
+              <span class="profile-name" data-academy-name>อคาเดมีของฉัน</span>
+              <span class="topbar-role-badge" id="topbar-role-badge"></span>
+              <span class="chevron">⌄</span>
+            </button>
+            <div class="profile-menu" id="profile-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-page="settings">ตั้งค่าโปรไฟล์</button>
+              <button type="button" role="menuitem" data-action="sign-out">ออกจากระบบ</button>
+            </div>
+          </div>
+          <button type="button" class="icon-button topbar-utility topbar-search-btn" data-action="open-global-search" aria-label="ค้นหานักเตะ" title="ค้นหานักเตะ (⌘K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-add-btn" id="top-add" aria-label="เพิ่มรายการ" title="เพิ่มรายการ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility" data-page="settings" aria-label="ตั้งค่า" title="ตั้งค่าโปรไฟล์">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.11H21a2 2 0 1 1 0 4h-.09c-.63.09-1.14.51-1.51 1.11Z"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-signout-btn" data-action="sign-out" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+          <label class="global-search" hidden aria-hidden="true">
+            <input id="global-search" type="search" placeholder="ค้นหานักเตะ..." aria-label="ค้นหานักเตะ">
+          </label>
+        </div>
+      </header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <main id="parent-portal" class="parent-portal" aria-live="polite"></main>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <dialog class="dialog search-modal-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="search-modal-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="global-search-modal-input" type="search" placeholder="ค้นหา ชื่อ, ชื่อเล่น, รุ่น, ตำแหน่ง..." aria-label="ค้นหานักเตะ" autocomplete="off">
+      <button type="button" class="search-modal-close" data-close-dialog>ปิด</button>
+    </div>
+    <h2 id="search-dialog-title" class="sr-only">ค้นหานักเตะ</h2>
+    <div id="global-search-results" class="search-modal-results"></div>
+  </dialog>
+  <dialog class="dialog" id="record-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow" id="dialog-eyebrow">จัดการข้อมูล</p><h2 id="dialog-title">เพิ่มรายการ</h2><p id="dialog-description"></p></div>
+      <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="ปิด">×</button>
+    </div>
+    <form id="record-form" class="form-grid"></form>
+  </dialog>
+  <dialog class="dialog dialog-small" id="pin-dialog" aria-labelledby="pin-title">
+    <div class="dialog-header"><div><p class="eyebrow">ความเป็นส่วนตัว</p><h2 id="pin-title">ปลดล็อกแอป</h2><p>PIN เป็นเพียงการล็อกหน้าจอ ข้อมูลในเบราว์เซอร์ไม่ได้เข้ารหัส</p></div></div>
+    <form id="pin-form" class="form-grid">
+      <label class="field"><span>PIN 4–8 หลัก</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="current-password"></label>
+      <button class="button button-primary" type="submit">ปลดล็อก</button>
+      <p class="form-message" id="pin-message" role="status"></p>
+    </form>
+  </dialog>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform-loader.js" defer></script>
+  <script src="app.js" defer></script>
+  <script id="page-wellness-js">
+window.ACADEMY_PAGE_ROUTE = "wellness";
+// Page entry for wellness. Shared app logic is in app.js.
+  </script>
+</body>
+</html>

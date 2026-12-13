@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3477">
+  <meta name="description" content="จัดการอคาเดมีฟุตบอลของคุณในที่เดียว">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>ห้องเรียนฟุตบอล · Academy Manager</title>
+    <style id="page-branches-css">
+/* branches page styles */
+body[data-page="branches"] { --page-route: "branches"; }
+.branch-hub {
+  --branch-primary:#1f7a54;
+  --branch-primary-dark:#174c38;
+  --branch-bg:#f4f7f5;
+  display:grid;
+  max-width:1120px;
+  gap:14px;
+  margin:0 auto;
+}
+.branch-hub-hero {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  overflow:hidden;
+  min-height:150px;
+  padding:24px;
+  border:1px solid #dfe8e2;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 88% 18%,rgba(92,174,124,.22),transparent 30%),
+    linear-gradient(135deg,#fff 0%,#f3f8f4 100%);
+  box-shadow:0 10px 28px rgba(38,75,54,.055);
+}
+.branch-hub-hero-copy { display:grid; gap:5px; }
+.branch-hub-eyebrow { color:#4f8264; font-size:9px; font-weight:900; letter-spacing:1.2px; }
+.branch-hub-hero h2 { margin:0; color:#183c2d; font-size:25px; letter-spacing:-.35px; }
+.branch-hub-hero p { max-width:620px; margin:0; color:#718076; font-size:12px; line-height:1.55; }
+.branch-hub-add { display:flex; align-items:center; gap:7px; min-height:44px; flex:0 0 auto; border-radius:11px; }
+.branch-hub-add span { display:grid; width:22px; height:22px; place-items:center; border-radius:7px; background:rgba(255,255,255,.16); font-size:16px; }
+.branch-hub-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.branch-hub-stats article { display:flex; align-items:center; gap:10px; min-height:82px; padding:14px; border:1px solid #e2e9e4; border-radius:15px; background:#fff; box-shadow:0 5px 16px rgba(38,75,54,.035); }
+.branch-hub-stat-icon { display:grid; width:42px; height:42px; flex:0 0 42px; place-items:center; border-radius:12px; font-size:16px; }
+.branch-icon-total { background:#eef4ff; color:#4e75a4; }
+.branch-icon-active { background:#ebf6ef; color:#318459; }
+.branch-icon-player { background:#eef8f5; color:#267f68; }
+.branch-icon-coach { background:#fff4e7; color:#ad742d; }
+.branch-hub-stats article div { display:grid; gap:3px; }
+.branch-hub-stats strong { color:#223f30; font-size:21px; line-height:1; }
+.branch-hub-stats small { color:#7e8d84; font-size:9px; }
+.branch-hub-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.branch-hub-search { display:grid; width:min(430px,60%); grid-template-columns:36px minmax(0,1fr); align-items:center; min-height:44px; border:1px solid #dde7e0; border-radius:12px; background:#fff; }
+.branch-hub-search > span { display:grid; width:36px; place-items:center; color:#819087; }
+.branch-hub-search svg { width:17px; height:17px; }
+.branch-hub-search input { min-width:0; border:0; background:transparent; color:#35473c; box-shadow:none; }
+.branch-hub-search:focus-within { border-color:#77a98b; box-shadow:0 0 0 3px rgba(67,130,97,.08); }
+.branch-hub-result-count { color:#7b887f; font-size:10px; }
+.branch-hub-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.branch-hub-card { position:relative; display:grid; gap:11px; min-width:0; padding:16px; overflow:hidden; border:1px solid #dee7e1; border-radius:16px; background:#fff; box-shadow:0 7px 20px rgba(38,75,54,.045); }
+.branch-hub-card::before { content:""; position:absolute; top:0; left:0; width:100%; height:3px; background:#78ac89; }
+.branch-hub-card.is-inactive { background:#fbfcfb; }
+.branch-hub-card.is-inactive::before { background:#b2bbb5; }
+.branch-hub-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.branch-hub-avatar { display:grid; width:46px; height:46px; place-items:center; border-radius:14px; background:linear-gradient(145deg,#e9f3ed,#d7e7dc); color:#326a4a; font-size:18px; font-weight:900; }
+.branch-hub-status { display:inline-flex; align-items:center; gap:6px; padding:5px 8px; border-radius:999px; font-size:9px; font-weight:800; }
+.branch-hub-status i { width:6px; height:6px; border-radius:50%; }
+.branch-hub-status.active { border:1px solid #d5e9da; background:#f1f8f3; color:#3d7c55; }
+.branch-hub-status.active i { background:#45a56a; box-shadow:0 0 0 3px rgba(69,165,106,.11); }
+.branch-hub-status.inactive { border:1px solid #e4e7e5; background:#f5f6f5; color:#7a847e; }
+.branch-hub-status.inactive i { background:#9da79f; }
+.branch-hub-card-heading { display:grid; gap:3px; min-width:0; }
+.branch-hub-card-heading h3 { margin:0; color:#294536; font-size:15px; }
+.branch-hub-card-heading p { margin:0; min-height:30px; color:#7b8981; font-size:10px; line-height:1.5; }
+.branch-hub-phone { display:flex; align-items:center; gap:7px; color:#527260; font-size:10px; font-weight:700; text-decoration:none; }
+.branch-hub-phone.is-empty { color:#9aa49e; }
+.branch-hub-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:8px 0; border-top:1px solid #edf1ee; border-bottom:1px solid #edf1ee; }
+.branch-hub-metrics div { display:grid; justify-items:center; gap:2px; }
+.branch-hub-metrics strong { color:#294936; font-size:13px; }
+.branch-hub-metrics small { color:#87948d; font-size:8px; }
+.branch-hub-note { margin:-2px 0 0; max-height:36px; overflow:hidden; color:#77867d; font-size:9px; line-height:1.5; }
+.branch-hub-card-actions { display:flex; align-items:center; justify-content:flex-end; gap:7px; }
+.branch-hub-move { min-height:36px; margin-right:auto; padding:0 11px; border:1px solid #bcd6c5; border-radius:9px; background:#edf7f0; color:#2f7450; font-size:10px; font-weight:800; cursor:pointer; }
+.dialog.bulk-player-move-dialog { width:min(620px,calc(100vw - 24px)); }
+.bulk-player-move-picker { display:grid; gap:10px; }
+.bulk-player-move-picker-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.bulk-player-move-picker-heading > div { display:grid; gap:2px; }
+.bulk-player-move-picker-heading span { color:#8b9b91; font-size:8px; font-weight:900; letter-spacing:.8px; }
+.bulk-player-move-picker-heading strong { display:flex; align-items:center; gap:7px; color:#294536; font-size:13px; }
+.bulk-player-move-picker-heading strong small { padding:3px 7px; border-radius:999px; background:#edf5ef; color:#4d7a60; font-size:9px; }
+.bulk-player-move-select-all { min-height:34px; padding:0 10px; border:1px solid #cfe0d4; border-radius:9px; background:#f5faf7; color:#3d7655; font-size:9px; font-weight:800; cursor:pointer; }
+.bulk-player-move-search { display:grid; grid-template-columns:36px minmax(0,1fr); align-items:center; min-height:42px; border:1px solid #dde7e0; border-radius:11px; background:#f8faf8; }
+.bulk-player-move-search > span { text-align:center; color:#819087; }
+.bulk-player-move-search input { min-width:0; border:0; background:transparent; box-shadow:none; }
+.bulk-player-move-list { display:grid; max-height:min(360px,42dvh); gap:7px; overflow-y:auto; }
+.bulk-player-move-player { position:relative; display:grid; grid-template-columns:18px 46px minmax(0,1fr) 24px; align-items:center; gap:9px; min-height:62px; padding:8px 10px; border:1px solid #e1e8e3; border-radius:12px; background:#fff; cursor:pointer; }
+.bulk-player-move-player:hover { border-color:#b8d1c0; }
+.bulk-player-move-player.is-selected { border-color:#75a985; background:#f3f8f4; box-shadow:0 0 0 2px rgba(64,139,91,.07); }
+.bulk-player-move-player input { width:16px; height:16px; accent-color:#347b52; }
+.bulk-player-move-avatar { width:46px; height:46px; border-radius:12px; background:#edf4ef; }
+.bulk-player-move-player-copy { display:grid; min-width:0; gap:2px; }
+.bulk-player-move-player-copy strong { overflow:hidden; color:#294536; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.bulk-player-move-player-copy small { overflow:hidden; color:#7d8c82; font-size:9px; text-overflow:ellipsis; white-space:nowrap; }
+.bulk-player-move-check { display:grid; width:22px; height:22px; place-items:center; border:1px solid #dbe5df; border-radius:50%; color:transparent; font-size:10px; }
+.bulk-player-move-player.is-selected .bulk-player-move-check { border-color:#4c9567; background:#4c9567; color:#fff; }
+.bulk-player-move-empty { padding:28px 12px; border:1px dashed #d9e3dc; border-radius:12px; color:#87948d; text-align:center; }
+.bulk-player-move-source { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:9px; padding:9px 11px; border:1px solid #e1e8e3; border-radius:10px; background:#f8faf8; }
+.bulk-player-move-source span { color:#7d8b82; font-size:9px; }
+.bulk-player-move-source strong { color:#3b5e49; font-size:10px; text-align:right; }
+.bulk-player-move-related { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:0; padding:10px; border:1px solid #dde7e0; border-radius:12px; }
+.bulk-player-move-related legend { padding:0 6px; color:#476353; font-size:10px; font-weight:800; }
+.bulk-player-move-related label { display:grid; grid-template-columns:18px minmax(0,1fr) auto; align-items:center; gap:7px; min-height:38px; padding:7px 8px; border:1px solid #e2e8e4; border-radius:9px; background:#fff; }
+.bulk-player-move-related input { width:16px; height:16px; accent-color:#347b52; }
+.bulk-player-move-related span { color:#53685a; font-size:9px; }
+.bulk-player-move-related b { min-width:24px; padding:3px 5px; border-radius:999px; background:#edf4ef; color:#4b735a; font-size:9px; text-align:center; }
+@media (max-width:560px) { .bulk-player-move-related { grid-template-columns:1fr; } }
+.branch-hub-edit,.branch-hub-delete { min-height:36px; border:1px solid #dde7e1; border-radius:9px; background:#fff; color:#3f6750; font-size:10px; font-weight:800; cursor:pointer; }
+.branch-hub-edit { padding:0 11px; }
+.branch-hub-delete { width:36px; padding:0; color:#8a948e; }
+.branch-hub-empty { display:grid; justify-items:center; gap:7px; min-height:260px; align-content:center; padding:30px; border:1px dashed #cad7ce; border-radius:16px; background:#fff; text-align:center; }
+.branch-hub-empty > span { display:grid; width:54px; height:54px; place-items:center; border-radius:16px; background:#edf4ef; color:#4f805f; font-size:21px; }
+.branch-hub-empty h3 { margin:3px 0 0; color:#294536; font-size:14px; }
+.branch-hub-empty p { max-width:430px; margin:0 0 6px; color:#7f8e84; font-size:10px; }
+@media (max-width:760px) {
+  .branch-hub { gap:11px; }
+  .branch-hub-hero { align-items:flex-end; min-height:130px; padding:18px; }
+  .branch-hub-hero h2 { font-size:20px; }
+  .branch-hub-hero p { font-size:10px; }
+  .branch-hub-add { min-width:44px; width:44px; height:44px; overflow:hidden; padding:0; border-radius:12px; font-size:0; }
+  .branch-hub-add span { width:auto; height:auto; font-size:18px; }
+  .branch-hub-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .branch-hub-stats article { min-height:72px; padding:11px; }
+  .branch-hub-stat-icon { width:36px; height:36px; flex-basis:36px; }
+  .branch-hub-toolbar { align-items:stretch; flex-direction:column; }
+  .branch-hub-search { width:100%; }
+  .branch-hub-result-count { text-align:right; }
+  .branch-hub-grid { grid-template-columns:1fr; }
+}
+  </style>
+</head>
+<body class="logged-out" data-page="branches">
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-shell">
+      <header class="login-brand">
+        <span class="login-brand-mark" aria-hidden="true">⚽</span>
+        <h1 id="login-title" data-auth-copy="title">ห้องเรียนฟุตบอล</h1>
+        <p data-auth-copy="tagline">จัดการอคาเดมีครบในที่เดียว</p>
+      </header>
+      <div class="login-card">
+        <div class="auth-language" role="group" aria-label="ภาษา / Language">
+          <button type="button" class="active" data-auth-language="th" aria-pressed="true">ไทย</button>
+          <button type="button" data-auth-language="en" aria-pressed="false">English</button>
+        </div>
+        <div class="auth-mode" id="auth-mode" role="group" aria-label="บัญชีผู้ใช้">
+          <button type="button" class="active" data-auth-mode="sign-in" aria-pressed="true" data-auth-copy="signInTab">เข้าสู่ระบบ</button>
+          <button type="button" data-auth-mode="sign-up" aria-pressed="false" data-auth-copy="signUpTab">สมัครใหม่</button>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label class="auth-field" id="auth-email-field"><span data-auth-copy="email">อีเมล</span><input type="email" name="email" autocomplete="email" placeholder="coach@email.com" required></label>
+          <label class="auth-field" id="auth-password-field">
+            <span data-auth-copy="password">รหัสผ่าน</span>
+            <span class="auth-password-wrap">
+              <input id="auth-password" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="รหัสผ่าน" required>
+              <button type="button" class="auth-password-toggle" data-action="toggle-password" aria-label="แสดงรหัสผ่าน">◉</button>
+            </span>
+          </label>
+          <label class="auth-field" id="auth-confirm-field" hidden><span data-auth-copy="confirmPassword">ยืนยันรหัสผ่าน</span><input id="auth-confirm-password" type="password" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="ยืนยันรหัสผ่าน"></label>
+          <button type="button" class="auth-forgot" data-action="forgot-password" data-auth-copy="forgot">ลืมรหัสผ่าน?</button>
+          <p class="form-message" id="auth-message" role="status"></p>
+          <button type="submit" class="button button-primary auth-submit" id="auth-submit" data-auth-copy="signInButton">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-labelledby="more-menu-title" aria-hidden="true">
+      <div class="more-menu-header">
+        <div class="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">⚽</span>
+          <span class="sidebar-brand-copy"><strong id="more-menu-title">ห้องเรียนฟุตบอล</strong><small>ACADEMY MANAGER</small></span>
+        </div>
+        <button type="button" class="icon-button sidebar-close" data-more-open aria-label="ปิดเมนู" aria-expanded="false">×</button>
+      </div>
+      <div class="academy-switcher">
+        <span class="academy-avatar">A</span>
+        <span><small>อคาเดมีของคุณ</small><strong data-academy-name>อคาเดมีของฉัน</strong></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="เมนูเพิ่มเติม"></nav>
+      <div class="sidebar-footer">
+        <span class="storage-dot"></span>
+        <button type="button" class="storage-status" id="storage-status" data-action="retry-save">เชื่อมต่อฐานข้อมูลแล้ว</button>
+        <button type="button" class="icon-button" data-page="settings" aria-label="ตั้งค่า">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button type="button" class="icon-button mobile-menu" id="mobile-menu" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="page-heading">
+          <div class="eyebrow" id="page-eyebrow">ภาพรวม</div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">ภาพรวมการฝึกซ้อมและการจัดการอคาเดมี</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="profile-menu-wrap">
+            <button type="button" class="profile-button topbar-academy-pill" id="profile-button" aria-label="เมนูบัญชี" aria-haspopup="true" aria-expanded="false">
+              <span class="profile-avatar" data-manager-initial>🏆</span>
+              <span class="profile-name" data-academy-name>อคาเดมีของฉัน</span>
+              <span class="topbar-role-badge" id="topbar-role-badge"></span>
+              <span class="chevron">⌄</span>
+            </button>
+            <div class="profile-menu" id="profile-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-page="settings">ตั้งค่าโปรไฟล์</button>
+              <button type="button" role="menuitem" data-action="sign-out">ออกจากระบบ</button>
+            </div>
+          </div>
+          <button type="button" class="icon-button topbar-utility topbar-search-btn" data-action="open-global-search" aria-label="ค้นหานักเตะ" title="ค้นหานักเตะ (⌘K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-add-btn" id="top-add" aria-label="เพิ่มรายการ" title="เพิ่มรายการ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility" data-page="settings" aria-label="ตั้งค่า" title="ตั้งค่าโปรไฟล์">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.11H21a2 2 0 1 1 0 4h-.09c-.63.09-1.14.51-1.51 1.11Z"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-signout-btn" data-action="sign-out" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+          <label class="global-search" hidden aria-hidden="true">
+            <input id="global-search" type="search" placeholder="ค้นหานักเตะ..." aria-label="ค้นหานักเตะ">
+          </label>
+        </div>
+      </header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <main id="parent-portal" class="parent-portal" aria-live="polite"></main>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <dialog class="dialog search-modal-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="search-modal-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="global-search-modal-input" type="search" placeholder="ค้นหา ชื่อ, ชื่อเล่น, รุ่น, ตำแหน่ง..." aria-label="ค้นหานักเตะ" autocomplete="off">
+      <button type="button" class="search-modal-close" data-close-dialog>ปิด</button>
+    </div>
+    <h2 id="search-dialog-title" class="sr-only">ค้นหานักเตะ</h2>
+    <div id="global-search-results" class="search-modal-results"></div>
+  </dialog>
+  <dialog class="dialog" id="record-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow" id="dialog-eyebrow">จัดการข้อมูล</p><h2 id="dialog-title">เพิ่มรายการ</h2><p id="dialog-description"></p></div>
+      <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="ปิด">×</button>
+    </div>
+    <form id="record-form" class="form-grid"></form>
+  </dialog>
+  <dialog class="dialog dialog-small" id="pin-dialog" aria-labelledby="pin-title">
+    <div class="dialog-header"><div><p class="eyebrow">ความเป็นส่วนตัว</p><h2 id="pin-title">ปลดล็อกแอป</h2><p>PIN เป็นเพียงการล็อกหน้าจอ ข้อมูลในเบราว์เซอร์ไม่ได้เข้ารหัส</p></div></div>
+    <form id="pin-form" class="form-grid">
+      <label class="field"><span>PIN 4–8 หลัก</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="current-password"></label>
+      <button class="button button-primary" type="submit">ปลดล็อก</button>
+      <p class="form-message" id="pin-message" role="status"></p>
+    </form>
+  </dialog>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform-loader.js" defer></script>
+  <script src="app.js" defer></script>
+  <script id="page-branches-js">
+window.ACADEMY_PAGE_ROUTE = "branches";
+// Page entry for branches. Shared app logic is in app.js.
+  </script>
+</body>
+</html>

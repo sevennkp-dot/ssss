@@ -1,0 +1,2533 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3477">
+  <meta name="description" content="วางแผนตัวจริง ตัวสำรอง และฟอร์เมชันการแข่งขันของอคาเดมี">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>วางแผนไลน์อัพ · ห้องเรียนฟุตบอล</title>
+    <style id="page-lineups-css">
+body[data-page="lineups"] {
+  --lineup-ink: #17283e;
+  --lineup-muted: #687990;
+  --lineup-border: #e1e8f0;
+  --lineup-green: #16845d;
+}
+
+body[data-page="lineups"] .page-content {
+  max-width: 1440px;
+}
+
+body[data-page="lineups"] .lineups-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+body[data-page="lineups"] .lineups-hero {
+  position: relative;
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 3.2vw, 40px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(86,155,128,.27), transparent 36%),
+    linear-gradient(118deg, #102740 0%, #153b58 56%, #17664e 100%);
+  box-shadow: 0 14px 34px rgba(17,42,73,.14);
+}
+
+body[data-page="lineups"] .lineups-hero::after {
+  position: absolute;
+  right: 21%;
+  bottom: -96px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+body[data-page="lineups"] .lineups-hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+body[data-page="lineups"] .lineups-eyebrow,
+body[data-page="lineups"] .lineups-section-kicker {
+  display: block;
+  color: #a9d8c6;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+body[data-page="lineups"] .lineups-hero h2 {
+  margin: 8px 0 7px;
+  color: #fff;
+  font-size: clamp(23px, 2.8vw, 34px);
+  font-weight: 850;
+  letter-spacing: -.5px;
+  line-height: 1.25;
+}
+
+body[data-page="lineups"] .lineups-hero p {
+  margin: 0;
+  color: #cfdfeb;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+body[data-page="lineups"] .lineups-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+body[data-page="lineups"] .lineups-hero-meta span {
+  display: inline-flex;
+  min-height: 31px;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  color: #d7e7f2;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+body[data-page="lineups"] .lineups-hero-meta strong {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="lineups"] .lineups-hero-actions {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 auto;
+  gap: 9px;
+}
+
+body[data-page="lineups"] .lineups-hero-actions .button {
+  min-height: 45px;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineups-hero-actions .button-primary {
+  border: 1px solid #61bf93;
+  background: #16845d;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(4,23,21,.18);
+}
+
+body[data-page="lineups"] .lineups-hero-actions .button-primary:hover {
+  background: #0f704d;
+}
+
+body[data-page="lineups"] .lineups-tactics-link {
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08);
+  color: #eff8f4;
+}
+
+body[data-page="lineups"] .lineups-tactics-link:hover {
+  border-color: rgba(255,255,255,.4);
+  background: rgba(255,255,255,.14);
+}
+
+body[data-page="lineups"] .lineups-stats {
+  gap: 12px;
+  margin: 0;
+}
+
+body[data-page="lineups"] .lineups-stats .stat-card {
+  min-height: 108px;
+  border: 1px solid var(--lineup-border);
+  border-radius: 16px;
+  box-shadow: 0 5px 16px rgba(24,44,72,.045);
+}
+
+body[data-page="lineups"] .lineup-latest-panel,
+body[data-page="lineups"] .lineups-history-panel {
+  margin: 0;
+  padding: clamp(18px, 2.5vw, 26px);
+  border: 1px solid var(--lineup-border);
+  border-radius: 19px;
+  box-shadow: 0 7px 22px rgba(24,44,72,.045);
+}
+
+body[data-page="lineups"] .lineup-latest-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+body[data-page="lineups"] .lineup-latest-heading h3 {
+  margin: 5px 0 5px;
+  color: #20354d;
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -.25px;
+}
+
+body[data-page="lineups"] .lineup-latest-heading p {
+  margin: 0;
+  color: var(--lineup-muted);
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineups-section-kicker {
+  color: #318464;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+body[data-page="lineups"] .lineup-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+body[data-page="lineups"] .lineup-formation-badge {
+  display: grid;
+  min-width: 100px;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px 13px;
+  border: 1px solid #cfe7da;
+  border-radius: 13px;
+  background: #eff9f3;
+}
+
+body[data-page="lineups"] .lineup-formation-badge small {
+  color: #688477;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+body[data-page="lineups"] .lineup-formation-badge strong {
+  color: #166442;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+body[data-page="lineups"] .lineup-squads {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, .9fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+body[data-page="lineups"] .lineup-squad-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e3eaf1;
+  border-radius: 16px;
+  background: #fbfcfe;
+}
+
+body[data-page="lineups"] .lineup-squad-panel > header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+body[data-page="lineups"] .lineup-squad-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #cfe7da;
+  border-radius: 12px;
+  background: #eaf7ef;
+  color: #1b704b;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+body[data-page="lineups"] .lineup-substitutes-panel .lineup-squad-icon {
+  border-color: #d7e4f3;
+  background: #edf4fb;
+  color: #315d8a;
+  font-size: 18px;
+}
+
+body[data-page="lineups"] .lineup-squad-panel > header > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+body[data-page="lineups"] .lineup-squad-panel > header strong {
+  color: #2a3e56;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-squad-panel > header small {
+  color: #7a899c;
+  font-size: 10px;
+}
+
+body[data-page="lineups"] .lineup-player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+body[data-page="lineups"] .lineup-player-card {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 42px minmax(0,1fr) 28px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  border: 1px solid #e5ebf1;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+body[data-page="lineups"] .lineup-player-card:hover {
+  transform: translateY(-1px);
+  border-color: #c9d9e8;
+  box-shadow: 0 5px 14px rgba(26,52,81,.06);
+}
+
+body[data-page="lineups"] .lineup-player-avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #dce6f0;
+  border-radius: 12px;
+  background: #edf4fb;
+  color: #315d8a;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-player-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+body[data-page="lineups"] .lineup-player-copy > strong {
+  overflow: hidden;
+  color: #2b3d54;
+  font-size: 11px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-player-copy .player-name-link {
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-player-copy > small {
+  overflow: hidden;
+  color: #7b899a;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-player-copy > small.lineup-player-skill {
+  color: #27704f;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-player-number {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 9px;
+  background: #f0f4f8;
+  color: #61728a;
+  font-size: 9px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="lineups"] .lineup-starters-panel .lineup-player-number {
+  background: #eaf7ef;
+  color: #27704f;
+}
+
+body[data-page="lineups"] .lineup-squad-empty {
+  padding: 20px 12px;
+  border: 1px dashed #d4dee8;
+  border-radius: 12px;
+  color: #8491a2;
+  font-size: 11px;
+  text-align: center;
+}
+
+body[data-page="lineups"] .lineup-stats-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #edf1f5;
+}
+
+body[data-page="lineups"] .lineup-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+body[data-page="lineups"] .lineup-section-heading h3 {
+  margin: 0;
+  color: #273b53;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-section-heading p {
+  margin: 4px 0 0;
+  color: var(--lineup-muted);
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-section-heading .button {
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-stats-section .notice {
+  margin-top: 12px;
+}
+
+body[data-page="lineups"] .lineups-history-panel > .panel-heading {
+  margin-bottom: 12px;
+}
+
+body[data-page="lineups"] .lineups-history-panel > .panel-heading h3 {
+  margin: 4px 0;
+  color: #263a52;
+  font-size: 16px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineups-history-panel > .panel-heading p {
+  margin: 0;
+  color: var(--lineup-muted);
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineups-history-panel > .panel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-page="lineups"] .lineups-history-panel > .panel .toolbar {
+  margin-bottom: 12px;
+}
+
+body[data-page="lineups"] .lineups-history-panel > .panel .table-wrap {
+  overflow: auto;
+  border-radius: 12px;
+}
+
+body[data-page="lineups"] .lineup-first-plan {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px dashed #cbd9e6;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff, #f8fbfd);
+  text-align: center;
+}
+
+body[data-page="lineups"] .lineup-first-plan-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid #d4e7dc;
+  border-radius: 17px;
+  background: #eff8f2;
+  color: #25724e;
+  font-size: 24px;
+}
+
+body[data-page="lineups"] .lineup-first-plan h3 {
+  margin: 3px 0 0;
+  color: #243951;
+  font-size: 18px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-first-plan p {
+  max-width: 480px;
+  margin: 0 0 5px;
+  color: var(--lineup-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+body[data-page="lineups"] .lineups-page button:focus-visible {
+  outline: 3px solid rgba(37,99,235,.28);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  body[data-page="lineups"] .lineup-squads {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="lineups"] .lineup-player-grid {
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body[data-page="lineups"] .page-content {
+    padding: 16px 14px 100px;
+  }
+
+  body[data-page="lineups"] .lineups-page {
+    gap: 12px;
+  }
+
+  body[data-page="lineups"] .lineups-hero {
+    display: grid;
+    min-height: 0;
+    gap: 18px;
+    padding: 21px;
+    border-radius: 18px;
+  }
+
+  body[data-page="lineups"] .lineups-hero h2 {
+    font-size: 22px;
+  }
+
+  body[data-page="lineups"] .lineups-hero p {
+    font-size: 11px;
+  }
+
+  body[data-page="lineups"] .lineups-hero-meta {
+    margin-top: 14px;
+  }
+
+  body[data-page="lineups"] .lineups-hero-meta span {
+    font-size: 9px;
+  }
+
+  body[data-page="lineups"] .lineups-hero-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  body[data-page="lineups"] .lineups-hero-actions .button {
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  body[data-page="lineups"] .lineups-stats {
+    gap: 8px;
+  }
+
+  body[data-page="lineups"] .lineups-stats .stat-card {
+    min-height: 92px;
+    padding: 11px;
+    border-radius: 13px;
+  }
+
+  body[data-page="lineups"] .lineup-latest-panel,
+  body[data-page="lineups"] .lineups-history-panel {
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  body[data-page="lineups"] .lineup-latest-heading {
+    display: grid;
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+
+  body[data-page="lineups"] .lineup-latest-heading h3 {
+    font-size: 18px;
+  }
+
+  body[data-page="lineups"] .lineup-heading-actions {
+    justify-content: space-between;
+  }
+
+  body[data-page="lineups"] .lineup-heading-actions > .button {
+    flex: 1;
+  }
+
+  body[data-page="lineups"] .lineup-formation-badge {
+    min-width: 88px;
+    padding: 7px 10px;
+  }
+
+  body[data-page="lineups"] .lineup-squads {
+    gap: 10px;
+    margin-top: 13px;
+  }
+
+  body[data-page="lineups"] .lineup-squad-panel {
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  body[data-page="lineups"] .lineup-player-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  body[data-page="lineups"] .lineup-player-card {
+    grid-template-columns: 40px minmax(0,1fr) 27px;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  body[data-page="lineups"] .lineup-player-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  body[data-page="lineups"] .lineup-stats-section {
+    margin-top: 15px;
+    padding-top: 14px;
+  }
+
+  body[data-page="lineups"] .lineup-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  body[data-page="lineups"] .lineup-section-heading .lineup-heading-actions {
+    width: 100%;
+  }
+
+  body[data-page="lineups"] .lineups-history-panel > .panel .toolbar {
+    align-items: stretch;
+  }
+
+  body[data-page="lineups"] .lineups-history-panel > .panel .search-input {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="lineups"] .lineups-page *,
+  body[data-page="lineups"] .lineups-page *::before,
+  body[data-page="lineups"] .lineups-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+body[data-page="lineups"] .lineups-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 2px 0;
+}
+
+body[data-page="lineups"] .lineups-page-heading h1 {
+  margin: 4px 0;
+  color: #233950;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 850;
+  letter-spacing: -.35px;
+}
+
+body[data-page="lineups"] .lineups-page-heading p {
+  margin: 0;
+  color: var(--lineup-muted);
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-builder {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: clamp(15px, 2.2vw, 24px);
+  border: 1px solid #e0e8f0;
+  border-radius: 18px;
+  box-shadow: 0 7px 22px rgba(24,44,72,.05);
+}
+
+body[data-page="lineups"] .lineup-print-meta {
+  display: none;
+}
+
+body[data-page="lineups"] .lineup-builder-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body[data-page="lineups"] .lineup-builder-heading h2 {
+  margin: 4px 0;
+  color: #233950;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-builder-heading p {
+  margin: 0;
+  color: var(--lineup-muted);
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-builder-count {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid #bce7ce;
+  border-radius: 999px;
+  background: #eafff1;
+  color: #137441;
+  font-size: 11px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="lineups"] .lineup-builder-settings {
+  display: grid;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid #e6edf4;
+  border-radius: 15px;
+  background: #fbfcfe;
+}
+
+body[data-page="lineups"] .lineup-builder-auto-arrange {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid #dcebe2;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f3fbf6, #fbfdfb);
+}
+
+body[data-page="lineups"] .lineup-builder-auto-arrange > div {
+  display: grid;
+  gap: 3px;
+}
+
+body[data-page="lineups"] .lineup-builder-auto-arrange strong {
+  color: #2a503a;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-builder-auto-arrange small {
+  color: #708579;
+  font-size: 9px;
+}
+
+body[data-page="lineups"] .lineup-builder-auto-arrange .button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-color: #b8d9c3;
+  background: #fff;
+  color: #236942;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-builder-source-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #edf1f5;
+}
+
+body[data-page="lineups"] .lineup-builder-source-tabs button {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #65768c;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-builder-source-tabs button.active {
+  background: #fff;
+  color: #1d3853;
+  box-shadow: 0 1px 5px rgba(22,40,64,.1);
+}
+
+body[data-page="lineups"] .lineup-builder-option-block {
+  display: grid;
+  gap: 8px;
+}
+
+body[data-page="lineups"] .lineup-builder-option-block > strong {
+  color: #2b3d54;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-builder-option-block > strong small {
+  color: #8190a2;
+  font-size: 9px;
+  font-weight: 550;
+}
+
+body[data-page="lineups"] .lineup-builder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body[data-page="lineups"] .lineup-builder-chips button {
+  min-height: 31px;
+  padding: 6px 11px;
+  border: 1px solid #dce5ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #53677e;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-builder-chips button.active {
+  border-color: #31c56c;
+  background: #dff9e9;
+  color: #13743e;
+  box-shadow: inset 0 0 0 1px rgba(49,197,108,.12);
+}
+
+body[data-page="lineups"] .lineup-size-options button {
+  min-width: 56px;
+  border-radius: 8px;
+}
+
+body[data-page="lineups"] .lineup-formation-options button {
+  min-width: 57px;
+}
+
+body[data-page="lineups"] .lineup-formation-auto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  margin-top: 8px;
+}
+
+body[data-page="lineups"] .lineup-formation-auto .button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border-color: #b8d9c3;
+  background: #f3fbf6;
+  color: #236942;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-formation-auto small {
+  color: #708579;
+  font-size: 9px;
+}
+
+body[data-page="lineups"] .lineup-builder-hint {
+  color: #8492a2;
+  font-size: 10px;
+}
+
+body[data-page="lineups"] .lineup-builder-selection-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+body[data-page="lineups"] .lineup-builder-selection-mode > span {
+  margin-right: 3px;
+  color: #61738a;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-builder-selection-mode button {
+  min-height: 30px;
+  padding: 5px 11px;
+  border: 1px solid #dce5ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #53677e;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-builder-selection-mode button.active {
+  border-color: #a9d8bb;
+  background: #edf9f1;
+  color: #176f40;
+}
+
+body[data-page="lineups"] .lineup-builder-pitch-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 3px 0 1px;
+}
+
+body[data-page="lineups"] .lineup-builder-pitch {
+  position: relative;
+  width: min(100%, 430px);
+  aspect-ratio: .72;
+  min-height: 405px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 17px;
+  outline: 1px solid #d3e2d9;
+  background: repeating-linear-gradient(0deg, #199146 0 54px, #218d49 54px 108px);
+  box-shadow: 0 8px 20px rgba(20,76,45,.13);
+}
+
+body[data-page="lineups"] .lineup-builder-pitch::before {
+  position: absolute;
+  z-index: 0;
+  inset: 10px;
+  border: 1px solid rgba(255,255,255,.62);
+  content: "";
+  pointer-events: none;
+}
+
+body[data-page="lineups"] .lineup-builder-pitch::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 10px;
+  left: 10px;
+  height: 1px;
+  background: rgba(255,255,255,.62);
+  content: "";
+  pointer-events: none;
+}
+
+body[data-page="lineups"] .lineup-pitch-marking {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  border: 1px solid rgba(255,255,255,.58);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+body[data-page="lineups"] .lineup-pitch-center {
+  top: 50%;
+  width: 76px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+body[data-page="lineups"] .lineup-pitch-goal {
+  width: 38%;
+  height: 8%;
+}
+
+body[data-page="lineups"] .lineup-pitch-goal-top {
+  top: 10px;
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+}
+
+body[data-page="lineups"] .lineup-pitch-goal-bottom {
+  bottom: 10px;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+}
+
+body[data-page="lineups"] .lineup-pitch-slot {
+  position: absolute;
+  z-index: 2;
+  top: var(--slot-y);
+  left: var(--slot-x);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 45px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  transform: translate(-50%, -50%);
+}
+
+body[data-page="lineups"] .lineup-pitch-slot strong {
+  min-width: 24px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: rgba(6,37,28,.8);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+body[data-page="lineups"] .lineup-pitch-name {
+  display: block;
+  width: 82px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 750;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-pitch-avatar,
+body[data-page="lineups"] .lineup-slot-add {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,.88);
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 2px 5px rgba(4,34,22,.24);
+}
+
+body[data-page="lineups"] .lineup-pitch-slot .lineup-pitch-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+body[data-page="lineups"] .lineup-pitch-slot.empty .lineup-slot-add {
+  border-style: dashed;
+  background: rgba(4,54,30,.32);
+  color: rgba(255,255,255,.92);
+}
+
+body[data-page="lineups"] .lineup-pitch-slot.targeted .lineup-slot-add {
+  border-color: #ffdf71;
+  background: rgba(255,223,113,.35);
+}
+
+body[data-page="lineups"] .lineup-pitch-slot.occupied:hover .lineup-pitch-avatar {
+  border-color: #ffd1d1;
+  filter: brightness(.82);
+}
+
+body[data-page="lineups"] .lineup-builder-bench {
+  padding: 13px;
+  border: 1px solid #e4ebf2;
+  border-radius: 13px;
+  background: #fbfcfe;
+}
+
+body[data-page="lineups"] .lineup-builder-bench header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body[data-page="lineups"] .lineup-builder-bench header > div {
+  display: grid;
+  gap: 3px;
+}
+
+body[data-page="lineups"] .lineup-builder-bench h3,
+body[data-page="lineups"] .lineup-builder-bench p {
+  margin: 0;
+}
+
+body[data-page="lineups"] .lineup-builder-bench h3 {
+  color: #2b3d54;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-builder-bench h3 span,
+body[data-page="lineups"] .lineup-builder-roster summary span {
+  display: inline-grid;
+  min-width: 21px;
+  height: 21px;
+  place-items: center;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: #e8f0f8;
+  color: #3a5d7e;
+  font-size: 10px;
+}
+
+body[data-page="lineups"] .lineup-builder-bench header p,
+body[data-page="lineups"] .lineup-builder-roster > p {
+  color: #7a899c;
+  font-size: 10px;
+}
+
+body[data-page="lineups"] .lineup-bench-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+body[data-page="lineups"] .lineup-bench-player {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid #dbe5ef;
+  border-radius: 999px;
+  background: #fff;
+  color: #40576e;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-bench-avatar {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #e8f0f8;
+  color: #315d8a;
+  font-size: 9px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-bench-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+body[data-page="lineups"] .lineup-bench-player > b {
+  color: #8190a2;
+  font-size: 14px;
+}
+
+body[data-page="lineups"] .lineup-builder-empty {
+  margin: 9px 0 0;
+  padding: 12px;
+  border: 1px dashed #d5e0e9;
+  border-radius: 10px;
+  color: #8290a1;
+  font-size: 10px;
+  text-align: center;
+}
+
+body[data-page="lineups"] .lineup-builder-roster {
+  padding: 12px;
+  border: 1px solid #e1e9f1;
+  border-radius: 13px;
+}
+
+body[data-page="lineups"] .lineup-builder-roster summary {
+  color: #263d55;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 850;
+  list-style: disclosure-closed;
+}
+
+body[data-page="lineups"] .lineup-builder-roster[open] summary {
+  margin-bottom: 5px;
+  list-style: disclosure-open;
+}
+
+body[data-page="lineups"] .lineup-roster-search {
+  display: block;
+  margin: 8px 0;
+}
+
+body[data-page="lineups"] .lineup-roster-search input {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid #dce5ee;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #30455b;
+  font-size: 10px;
+}
+
+body[data-page="lineups"] .lineup-roster-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 340px;
+  margin-top: 9px;
+  overflow: auto;
+}
+
+body[data-page="lineups"] .lineup-roster-player {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 35px minmax(0,1fr) 18px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid #e5ebf1;
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+body[data-page="lineups"] .lineup-roster-player:hover {
+  border-color: #9bd5af;
+  background: #f5fcf7;
+}
+
+body[data-page="lineups"] .lineup-roster-avatar {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf4fb;
+  color: #315d8a;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-roster-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+body[data-page="lineups"] .lineup-roster-player > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+body[data-page="lineups"] .lineup-roster-player strong {
+  overflow: hidden;
+  color: #30455b;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-roster-player small {
+  overflow: hidden;
+  color: #8190a2;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-roster-player > b {
+  color: #219357;
+  font-size: 17px;
+}
+
+body[data-page="lineups"] .lineup-builder-match-actions {
+  display: grid;
+  gap: 11px;
+  padding-top: 2px;
+}
+
+body[data-page="lineups"] .lineup-builder-match-name {
+  display: grid;
+  gap: 6px;
+  color: #354b62;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-builder-match-name small {
+  color: #8996a6;
+  font-weight: 500;
+}
+
+body[data-page="lineups"] .lineup-builder-match-name input {
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #dbe5ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #2e4359;
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-builder-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+body[data-page="lineups"] .lineup-builder-action-grid .button {
+  min-height: 41px;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+body[data-page="lineups"] .lineup-builder-action-grid .button-primary {
+  border-color: #17a452;
+  background: #17a452;
+  color: #fff;
+}
+
+body[data-page="lineups"] .lineup-builder-action-grid .button-primary:hover {
+  background: #118943;
+}
+
+body[data-page="lineups"] .lineup-builder-action-grid .button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+body[data-page="lineups"] .lineup-builder-action-grid .button-dark {
+  border: 1px solid #0c2747;
+  background: #0c2747;
+  color: #fff;
+}
+
+body[data-page="lineups"] .lineup-builder-action-grid .lineup-matchday-button {
+  background: #203d83;
+  border-color: #203d83;
+}
+
+body[data-page="lineups"] .lineup-builder-save-hint {
+  margin: 0;
+  color: #7b899a;
+  font-size: 10px;
+}
+
+body[data-page="lineups"] .lineup-builder-save-hint.ready {
+  color: #177445;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineups-history-panel {
+  padding: clamp(15px, 2.2vw, 24px);
+  border: 1px solid #e1e8f0;
+  border-radius: 17px;
+}
+
+body[data-page="lineups"] .lineup-saved-list {
+  display: grid;
+  gap: 9px;
+}
+
+body[data-page="lineups"] .lineup-saved-card {
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #e5ebf1;
+  border-radius: 13px;
+  background: #fbfcfe;
+}
+
+body[data-page="lineups"] .lineup-saved-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body[data-page="lineups"] .lineup-saved-card-heading > div:first-child {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+body[data-page="lineups"] .lineup-saved-card-heading strong {
+  overflow: hidden;
+  color: #263b52;
+  font-size: 12px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-saved-card-heading small {
+  color: #74869a;
+  font-size: 9px;
+}
+
+body[data-page="lineups"] .lineup-saved-actions,
+body[data-page="lineups"] .lineup-saved-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body[data-page="lineups"] .lineup-saved-actions .table-action {
+  width: 31px;
+  height: 31px;
+}
+
+body[data-page="lineups"] .lineup-saved-rosters {
+  display: grid;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #f0f4f8;
+  color: #50647a;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-details {
+  border: 1px solid #e5ebf1;
+  border-radius: 9px;
+  background: #fff;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 9px;
+  color: #53677d;
+  cursor: pointer;
+  list-style: none;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-details > summary > span:not(.lineup-saved-roster-toggle) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-details > summary b {
+  display: inline-grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 999px;
+  background: #edf3f8;
+  color: #3a5d7e;
+  font-size: 9px;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: #24744a;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-toggle span {
+  transition: transform .15s ease;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-details[open] .lineup-saved-roster-toggle span {
+  transform: rotate(180deg);
+}
+
+body[data-page="lineups"] .lineup-saved-roster-details .lineup-saved-rosters {
+  margin: 0 6px 6px;
+}
+
+body[data-page="lineups"] .lineup-saved-rosters > span {
+  overflow-wrap: anywhere;
+}
+
+body[data-page="lineups"] .lineup-saved-rosters strong {
+  margin-right: 5px;
+  color: #2c435a;
+}
+
+body[data-page="lineups"] .lineup-saved-footer {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  body[data-page="lineups"] .lineups-page-heading {
+    align-items: flex-start;
+  }
+
+  body[data-page="lineups"] .lineups-page-heading > .button {
+    flex: 0 0 auto;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  body[data-page="lineups"] .lineup-builder {
+    gap: 12px;
+    padding: 13px;
+  }
+
+  body[data-page="lineups"] .lineup-builder-settings {
+    gap: 11px;
+    padding: 10px;
+  }
+
+  body[data-page="lineups"] .lineup-builder-auto-arrange {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  body[data-page="lineups"] .lineup-builder-auto-arrange .button {
+    width: 100%;
+  }
+
+  body[data-page="lineups"] .lineup-builder-pitch {
+    width: min(100%, 340px);
+    min-height: 390px;
+  }
+
+  body[data-page="lineups"] .lineup-pitch-avatar,
+  body[data-page="lineups"] .lineup-slot-add {
+    width: 30px;
+    height: 30px;
+  }
+
+  body[data-page="lineups"] .lineup-pitch-slot {
+    min-width: 39px;
+  }
+
+  body[data-page="lineups"] .lineup-pitch-name {
+    width: 54px;
+    font-size: 7px;
+  }
+
+  body[data-page="lineups"] .lineup-roster-list {
+    grid-template-columns: 1fr;
+    max-height: 300px;
+  }
+
+  body[data-page="lineups"] .lineup-saved-card-heading {
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  body[data-page="lineups"] .lineups-page-heading,
+  body[data-page="lineups"] .lineup-builder-settings,
+  body[data-page="lineups"] .lineup-builder-selection-mode,
+  body[data-page="lineups"] .lineup-builder-roster,
+  body[data-page="lineups"] .lineup-roster-search,
+  body[data-page="lineups"] .lineup-builder-match-actions,
+  body[data-page="lineups"] .lineups-history-panel {
+    display: none !important;
+  }
+
+  body[data-page="lineups"] .lineup-builder {
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  body[data-page="lineups"] .lineup-print-meta {
+    display: grid;
+    gap: 4px;
+    color: #233950;
+    text-align: center;
+  }
+
+  body[data-page="lineups"] .lineup-print-meta strong {
+    font-size: 16pt;
+  }
+
+  body[data-page="lineups"] .lineup-print-meta span {
+    color: #51677c;
+    font-size: 9pt;
+  }
+
+  body[data-page="lineups"] .lineup-builder-heading {
+    justify-content: center;
+    text-align: center;
+  }
+
+  body[data-page="lineups"] .lineup-builder-heading > div > span,
+  body[data-page="lineups"] .lineup-builder-heading > div > p,
+  body[data-page="lineups"] .lineup-builder-count {
+    display: none;
+  }
+
+  body[data-page="lineups"] .lineup-builder-heading h2 {
+    margin: 0;
+    font-size: 12pt;
+  }
+
+  body[data-page="lineups"] .lineup-builder-pitch-wrap {
+    padding: 0;
+  }
+
+  body[data-page="lineups"] .lineup-builder-pitch {
+    width: 285px;
+    min-height: 390px;
+    aspect-ratio: auto;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid;
+  }
+
+  body[data-page="lineups"] .lineup-pitch-slot {
+    display: grid !important;
+    color: #fff !important;
+  }
+
+  body[data-page="lineups"] .lineup-pitch-slot.empty {
+    display: none !important;
+  }
+
+  body[data-page="lineups"] .lineup-pitch-name {
+    width: 82px;
+    overflow: visible;
+    font-size: 7pt;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  body[data-page="lineups"] .lineup-builder-bench {
+    break-inside: avoid;
+  }
+
+  body[data-page="lineups"] .lineup-builder-bench header p {
+    display: none;
+  }
+
+  body[data-page="lineups"] .lineup-bench-player {
+    display: flex !important;
+  }
+}
+
+.dialog.lineup-player-picker-dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: min(90dvh, 760px);
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #dfe7ef;
+  border-radius: 20px;
+  background: #f5f8fc;
+  box-shadow: 0 28px 90px rgba(8,24,44,.3);
+}
+
+.dialog.lineup-player-picker-dialog .dialog-header {
+  align-items: center;
+  margin: 0;
+  padding: 17px 20px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(120deg, #102b45, #194568);
+}
+
+.dialog.lineup-player-picker-dialog .dialog-header .eyebrow {
+  color: #84d9ae;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.15px;
+}
+
+.dialog.lineup-player-picker-dialog .dialog-header h2 {
+  margin: 4px 0;
+  color: #fff;
+  font-size: 20px;
+}
+
+.dialog.lineup-player-picker-dialog .dialog-header p:last-child {
+  color: #bdd0e2;
+  font-size: 10px;
+}
+
+.dialog.lineup-player-picker-dialog .dialog-close {
+  border: 1px solid rgba(255,255,255,.16);
+  color: #dce9f5;
+}
+
+.dialog.lineup-player-picker-dialog #lineup-player-picker-form {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  max-height: calc(min(90dvh,760px) - 91px);
+  overflow-y: auto;
+  padding: 14px 16px 16px;
+  background: #f5f8fc;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-search input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+  background: #fff;
+  color: #30455b;
+  font-size: 12px;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-position-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-position-filter > span {
+  margin-right: 2px;
+  color: #64788d;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-position-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 29px;
+  padding: 5px 9px;
+  border: 1px solid #dce5ef;
+  border-radius: 999px;
+  background: #fff;
+  color: #52677d;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-position-filter button.active {
+  border-color: #9bd5ad;
+  background: #eaf8ee;
+  color: #176f40;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-position-filter button b {
+  min-width: 17px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: rgba(32,68,101,.08);
+  font-size: 9px;
+  text-align: center;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-list {
+  display: grid;
+  gap: 6px;
+  max-height: min(52dvh, 440px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-player {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 40px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid #e1e9f1;
+  border-radius: 11px;
+  background: #fff;
+  color: #30455b;
+  text-align: left;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-player:hover,
+.dialog.lineup-player-picker-dialog .lineup-picker-player:focus-visible {
+  border-color: #42b66e;
+  background: #f4fcf6;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #eaf3fb;
+  color: #315d8a;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-player > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-player strong {
+  overflow: hidden;
+  color: #2b3f55;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-player small {
+  color: #7d8c9d;
+  font-size: 9px;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-player > b {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #e9f8ee;
+  color: #187241;
+  font-size: 9px;
+  font-weight: 850;
+}
+
+.dialog.lineup-player-picker-dialog .lineup-picker-empty {
+  padding: 25px 14px;
+  border: 1px dashed #d1dce7;
+  border-radius: 11px;
+  color: #718198;
+  font-size: 11px;
+  text-align: center;
+}
+
+.dialog.lineup-player-picker-dialog .form-actions {
+  position: sticky;
+  bottom: -16px;
+  justify-content: flex-end;
+  margin: 0 -16px -16px;
+  padding: 10px 16px;
+  border-top: 1px solid #e1e9f0;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 640px) {
+  .dialog.lineup-player-picker-dialog {
+    width: calc(100vw - 16px);
+    max-height: 94dvh;
+    border-radius: 17px;
+  }
+
+  .dialog.lineup-player-picker-dialog .dialog-header {
+    padding: 14px 15px 11px;
+  }
+
+  .dialog.lineup-player-picker-dialog #lineup-player-picker-form {
+    max-height: calc(94dvh - 82px);
+    padding: 11px 12px 12px;
+  }
+
+  .dialog.lineup-player-picker-dialog .lineup-picker-list {
+    max-height: 58dvh;
+  }
+
+  .dialog.lineup-player-picker-dialog .form-actions {
+    bottom: -12px;
+    margin: 0 -12px -12px;
+    padding: 9px 12px;
+  }
+}
+
+body[data-page="lineups"] .lineup-custom-line-editor {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 11px;
+  border: 1px solid #cfe7da;
+  border-radius: 12px;
+  background: #f2faf5;
+}
+
+body[data-page="lineups"] .lineup-saved-custom-formations {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+body[data-page="lineups"] .lineup-saved-custom-formations > strong {
+  color: #53677d;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+body[data-page="lineups"] .lineup-custom-formation-chip {
+  display: grid;
+  min-width: 90px;
+  gap: 2px;
+}
+
+body[data-page="lineups"] .lineup-custom-formation-chip span {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-custom-formation-chip small {
+  color: #75869a;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+body[data-page="lineups"] .lineup-custom-formation-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #dcebe1;
+}
+
+body[data-page="lineups"] .lineup-custom-formation-save label {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 4px;
+  color: #526b5c;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+body[data-page="lineups"] .lineup-custom-formation-save input {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #cddbd1;
+  border-radius: 9px;
+  background: #fff;
+  color: #203d2e;
+  font: inherit;
+}
+
+body[data-page="lineups"] .lineup-custom-formation-save .button {
+  min-height: 38px;
+  white-space: nowrap;
+}
+
+body[data-page="lineups"] .lineup-custom-line-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+body[data-page="lineups"] .lineup-custom-line-heading strong {
+  color: #355a49;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+body[data-page="lineups"] .lineup-custom-line-heading small,
+body[data-page="lineups"] .lineup-custom-line > span small {
+  color: #758b7e;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+body[data-page="lineups"] .lineup-custom-lines {
+  display: grid;
+  gap: 6px;
+}
+
+body[data-page="lineups"] .lineup-custom-line {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid #e0ece4;
+  border-radius: 9px;
+  background: #fff;
+}
+
+body[data-page="lineups"] .lineup-custom-line > span {
+  display: grid;
+  gap: 2px;
+}
+
+body[data-page="lineups"] .lineup-custom-line > span strong {
+  color: #375749;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+body[data-page="lineups"] .lineup-custom-line-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+body[data-page="lineups"] .lineup-custom-line-controls button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #d6e5db;
+  border-radius: 8px;
+  background: #f8fbf9;
+  color: #286347;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+body[data-page="lineups"] .lineup-custom-line-controls button:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+}
+
+body[data-page="lineups"] .lineup-custom-line-controls > b {
+  min-width: 22px;
+  color: #203d2e;
+  font-size: 12px;
+  text-align: center;
+}
+
+body[data-page="lineups"] .lineup-custom-line-controls .lineup-custom-line-remove {
+  margin-left: 3px;
+  border-color: #f0d7d4;
+  color: #a64c43;
+}
+
+body[data-page="lineups"] .lineup-custom-line-add {
+  justify-self: start;
+  padding: 6px 9px;
+  border: 1px dashed #9fc9ad;
+  border-radius: 8px;
+  background: #f7fcf8;
+  color: #28714a;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+body[data-page="lineups"] .lineup-custom-line-add:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+body[data-page="lineups"] .lineup-custom-line-summary {
+  margin: 0;
+  color: #667d6f;
+  font-size: 9px;
+}
+
+body[data-page="lineups"] .lineup-custom-line-summary strong {
+  color: #176f40;
+  font-size: 11px;
+  letter-spacing: .3px;
+}
+
+body[data-page="lineups"] .lineup-custom-position-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 11px;
+  margin: 3px 0 8px;
+  padding: 10px 12px;
+  border: 1px solid #dce8e0;
+  border-radius: 12px;
+  background: #f7fbf8;
+}
+
+body[data-page="lineups"] .lineup-custom-position-tools .button {
+  min-height: 38px;
+  padding: 8px 13px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+body[data-page="lineups"] .lineup-custom-position-tools .button.active {
+  border-color: #16845d;
+  background: #16845d;
+  color: #fff;
+}
+
+body[data-page="lineups"] .lineup-custom-position-tools > span {
+  color: #587261;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+body[data-page="lineups"] .lineup-custom-instruction {
+  margin: -9px 0 0;
+  color: #597866;
+  font-size: 10px;
+  text-align: center;
+}
+
+body[data-page="lineups"] .lineup-pitch-slot.movable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+body[data-page="lineups"] .lineup-pitch-slot.movable:hover {
+  z-index: 4;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.35));
+}
+
+body[data-page="lineups"] .lineup-pitch-slot.movable.dragging {
+  z-index: 5;
+  cursor: grabbing;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.45));
+}
+
+body[data-page="lineups"] .lineup-builder-pitch.custom-layout.position-placement {
+  cursor: crosshair;
+}
+
+body[data-page="lineups"] .lineup-builder-pitch.custom-layout .lineup-pitch-slot.move-selected {
+  z-index: 6;
+  transform: translate(-50%, -50%) scale(1.16);
+  filter: drop-shadow(0 0 8px #ffe078);
+}
+
+@media (max-width: 640px) {
+  body[data-page="lineups"] .lineup-custom-line-editor {
+    padding: 9px;
+  }
+
+  body[data-page="lineups"] .lineup-custom-formation-save {
+    align-items: stretch;
+  }
+
+  body[data-page="lineups"] .lineup-custom-formation-save .button {
+    flex: 1 1 100%;
+  }
+
+  body[data-page="lineups"] .lineup-custom-line-controls {
+    gap: 4px;
+  }
+
+  body[data-page="lineups"] .lineup-custom-line-controls button {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+body[data-page="lineups"] .lineups-page-heading p {
+  font-size: 13px;
+}
+
+body[data-page="lineups"] .lineup-builder-heading p,
+body[data-page="lineups"] .lineup-builder-save-hint,
+body[data-page="lineups"] .lineup-custom-instruction {
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-builder-count,
+body[data-page="lineups"] .lineup-builder-option-block > strong,
+body[data-page="lineups"] .lineup-custom-line-heading strong,
+body[data-page="lineups"] .lineup-custom-line > span strong,
+body[data-page="lineups"] .lineup-custom-formation-save label {
+  font-size: 13px;
+}
+
+body[data-page="lineups"] .lineup-builder-option-block > strong small,
+body[data-page="lineups"] .lineup-formation-auto small,
+body[data-page="lineups"] .lineup-builder-auto-arrange small,
+body[data-page="lineups"] .lineup-custom-line-heading small,
+body[data-page="lineups"] .lineup-custom-line > span small,
+body[data-page="lineups"] .lineup-custom-formation-chip small,
+body[data-page="lineups"] .lineup-saved-custom-formations > strong,
+body[data-page="lineups"] .lineup-custom-position-tools > span {
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-builder-auto-arrange strong,
+body[data-page="lineups"] .lineup-builder-selection-mode > span,
+body[data-page="lineups"] .lineup-custom-line-summary,
+body[data-page="lineups"] .lineup-custom-line-add,
+body[data-page="lineups"] .lineup-custom-formation-save .button,
+body[data-page="lineups"] .lineup-custom-position-tools .button {
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-builder-auto-arrange .button,
+body[data-page="lineups"] .lineup-formation-auto .button,
+body[data-page="lineups"] .lineup-builder-selection-mode button,
+body[data-page="lineups"] .lineup-custom-line-controls button,
+body[data-page="lineups"] .lineup-custom-line-add,
+body[data-page="lineups"] .lineup-custom-position-tools .button {
+  min-height: 40px;
+}
+
+body[data-page="lineups"] .lineup-builder-source-tabs button {
+  min-height: 42px;
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-builder-chips button {
+  min-height: 38px;
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-builder-selection-mode button,
+body[data-page="lineups"] .lineup-custom-position-tools .button {
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-builder-bench h3 {
+  font-size: 14px;
+}
+
+body[data-page="lineups"] .lineup-builder-bench header p,
+body[data-page="lineups"] .lineup-builder-roster > p {
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-bench-player {
+  min-height: 40px;
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-bench-avatar {
+  width: 28px;
+  height: 28px;
+}
+
+body[data-page="lineups"] .lineup-builder-roster summary {
+  font-size: 13px;
+}
+
+body[data-page="lineups"] .lineup-roster-player strong,
+body[data-page="lineups"] .lineup-saved-rosters {
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-roster-player small,
+body[data-page="lineups"] .lineup-builder-match-name small {
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-builder-match-name {
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-builder-match-name input {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+body[data-page="lineups"] .lineup-builder-action-grid .button {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+body[data-page="lineups"] .lineup-pitch-slot strong {
+  font-size: 9px;
+}
+
+body[data-page="lineups"] .lineup-pitch-name {
+  font-size: 9px;
+}
+
+body[data-page="lineups"] .lineup-saved-card-heading strong {
+  font-size: 14px;
+}
+
+body[data-page="lineups"] .lineup-saved-card-heading small {
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-saved-actions .table-action {
+  width: 40px;
+  height: 40px;
+}
+
+body[data-page="lineups"] .lineup-saved-roster-details > summary > span:not(.lineup-saved-roster-toggle),
+body[data-page="lineups"] .lineup-saved-roster-toggle,
+body[data-page="lineups"] .lineup-saved-roster-details > summary b {
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-custom-line-summary {
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-custom-line-controls button {
+  width: 40px;
+  height: 40px;
+}
+
+body[data-page="lineups"] .lineup-custom-formation-save input {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+body[data-page="lineups"] .lineup-custom-line-controls .lineup-custom-line-remove {
+  margin-left: 0;
+}
+
+body[data-page="lineups"] .lineup-player-picker-dialog .dialog-header .eyebrow,
+body[data-page="lineups"] .lineup-player-picker-dialog .dialog-header p:last-child,
+body[data-page="lineups"] .lineup-picker-position-filter > span,
+body[data-page="lineups"] .lineup-picker-player small,
+body[data-page="lineups"] .lineup-picker-player > b,
+body[data-page="lineups"] .lineup-picker-empty {
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-picker-search input {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+body[data-page="lineups"] .lineup-picker-position-filter button {
+  min-height: 40px;
+  font-size: 12px;
+}
+
+body[data-page="lineups"] .lineup-picker-position-filter button b {
+  font-size: 11px;
+}
+
+body[data-page="lineups"] .lineup-picker-player {
+  min-height: 58px;
+  padding: 9px;
+}
+
+body[data-page="lineups"] .lineup-picker-player strong {
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  body[data-page="lineups"] .lineups-page-heading {
+    flex-wrap: wrap;
+  }
+
+  body[data-page="lineups"] .lineups-page-heading > .button {
+    min-height: 42px;
+    font-size: 12px;
+  }
+
+  body[data-page="lineups"] .lineup-builder-source-tabs button,
+  body[data-page="lineups"] .lineup-builder-chips button {
+    min-height: 42px;
+  }
+
+  body[data-page="lineups"] .lineup-builder-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="lineups"] .lineup-pitch-name {
+    width: 62px;
+    font-size: 8px;
+  }
+
+  body[data-page="lineups"] .lineup-saved-card-heading {
+    align-items: center;
+  }
+
+  body[data-page="lineups"] .lineup-saved-actions .table-action {
+    width: 40px;
+    height: 40px;
+  }
+
+  body[data-page="lineups"] .lineup-picker-position-filter button {
+    min-height: 42px;
+  }
+}
+  </style>
+</head>
+<body class="logged-out" data-page="lineups">
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-shell">
+      <header class="login-brand">
+        <span class="login-brand-mark" aria-hidden="true">⚽</span>
+        <h1 id="login-title" data-auth-copy="title">ห้องเรียนฟุตบอล</h1>
+        <p data-auth-copy="tagline">จัดการอคาเดมีครบในที่เดียว</p>
+      </header>
+      <div class="login-card">
+        <div class="auth-language" role="group" aria-label="ภาษา / Language">
+          <button type="button" class="active" data-auth-language="th" aria-pressed="true">ไทย</button>
+          <button type="button" data-auth-language="en" aria-pressed="false">English</button>
+        </div>
+        <div class="auth-mode" id="auth-mode" role="group" aria-label="บัญชีผู้ใช้">
+          <button type="button" class="active" data-auth-mode="sign-in" aria-pressed="true" data-auth-copy="signInTab">เข้าสู่ระบบ</button>
+          <button type="button" data-auth-mode="sign-up" aria-pressed="false" data-auth-copy="signUpTab">สมัครใหม่</button>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label class="auth-field" id="auth-email-field"><span data-auth-copy="email">อีเมล</span><input type="email" name="email" autocomplete="email" placeholder="coach@email.com" required></label>
+          <label class="auth-field" id="auth-password-field">
+            <span data-auth-copy="password">รหัสผ่าน</span>
+            <span class="auth-password-wrap">
+              <input id="auth-password" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="รหัสผ่าน" required>
+              <button type="button" class="auth-password-toggle" data-action="toggle-password" aria-label="แสดงรหัสผ่าน">◉</button>
+            </span>
+          </label>
+          <label class="auth-field" id="auth-confirm-field" hidden><span data-auth-copy="confirmPassword">ยืนยันรหัสผ่าน</span><input id="auth-confirm-password" type="password" name="confirmPassword" autocomplete="new-password" minlength="8" placeholder="ยืนยันรหัสผ่าน"></label>
+          <button type="button" class="auth-forgot" data-action="forgot-password" data-auth-copy="forgot">ลืมรหัสผ่าน?</button>
+          <p class="form-message" id="auth-message" role="status"></p>
+          <button type="submit" class="button button-primary auth-submit" id="auth-submit" data-auth-copy="signInButton">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-labelledby="more-menu-title" aria-hidden="true">
+      <div class="more-menu-header">
+        <div class="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">⚽</span>
+          <span class="sidebar-brand-copy"><strong id="more-menu-title">ห้องเรียนฟุตบอล</strong><small>ACADEMY MANAGER</small></span>
+        </div>
+        <button type="button" class="icon-button sidebar-close" data-more-open aria-label="ปิดเมนู" aria-expanded="false">×</button>
+      </div>
+      <div class="academy-switcher">
+        <span class="academy-avatar">A</span>
+        <span><small>อคาเดมีของคุณ</small><strong data-academy-name>อคาเดมีของฉัน</strong></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="เมนูเพิ่มเติม"></nav>
+      <div class="sidebar-footer">
+        <span class="storage-dot"></span>
+        <button type="button" class="storage-status" id="storage-status" data-action="retry-save">เชื่อมต่อฐานข้อมูลแล้ว</button>
+        <button type="button" class="icon-button" data-page="settings" aria-label="ตั้งค่า">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button type="button" class="icon-button mobile-menu" id="mobile-menu" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="page-heading">
+          <div class="eyebrow" id="page-eyebrow">ภาพรวม</div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">ภาพรวมการฝึกซ้อมและการจัดการอคาเดมี</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="profile-menu-wrap">
+            <button type="button" class="profile-button topbar-academy-pill" id="profile-button" aria-label="เมนูบัญชี" aria-haspopup="true" aria-expanded="false">
+              <span class="profile-avatar" data-manager-initial>🏆</span>
+              <span class="profile-name" data-academy-name>อคาเดมีของฉัน</span>
+              <span class="topbar-role-badge" id="topbar-role-badge"></span>
+              <span class="chevron">⌄</span>
+            </button>
+            <div class="profile-menu" id="profile-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-page="settings">ตั้งค่าโปรไฟล์</button>
+              <button type="button" role="menuitem" data-action="sign-out">ออกจากระบบ</button>
+            </div>
+          </div>
+          <button type="button" class="icon-button topbar-utility topbar-search-btn" data-action="open-global-search" aria-label="ค้นหานักเตะ" title="ค้นหานักเตะ (⌘K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-add-btn" id="top-add" aria-label="เพิ่มรายการ" title="เพิ่มรายการ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility" data-page="settings" aria-label="ตั้งค่า" title="ตั้งค่าโปรไฟล์">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.11H21a2 2 0 1 1 0 4h-.09c-.63.09-1.14.51-1.51 1.11Z"/></svg>
+          </button>
+          <button type="button" class="icon-button topbar-utility topbar-signout-btn" data-action="sign-out" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+          <label class="global-search" hidden aria-hidden="true">
+            <input id="global-search" type="search" placeholder="ค้นหานักเตะ..." aria-label="ค้นหานักเตะ">
+          </label>
+        </div>
+      </header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <main id="parent-portal" class="parent-portal" aria-live="polite"></main>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <dialog class="dialog search-modal-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="search-modal-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="global-search-modal-input" type="search" placeholder="ค้นหา ชื่อ, ชื่อเล่น, รุ่น, ตำแหน่ง..." aria-label="ค้นหานักเตะ" autocomplete="off">
+      <button type="button" class="search-modal-close" data-close-dialog>ปิด</button>
+    </div>
+    <h2 id="search-dialog-title" class="sr-only">ค้นหานักเตะ</h2>
+    <div id="global-search-results" class="search-modal-results"></div>
+  </dialog>
+  <dialog class="dialog" id="record-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow" id="dialog-eyebrow">จัดการข้อมูล</p><h2 id="dialog-title">เพิ่มรายการ</h2><p id="dialog-description"></p></div>
+      <button type="button" class="icon-button dialog-close" data-close-dialog aria-label="ปิด">×</button>
+    </div>
+    <form id="record-form" class="form-grid"></form>
+  </dialog>
+  <dialog class="dialog dialog-small" id="pin-dialog" aria-labelledby="pin-title">
+    <div class="dialog-header"><div><p class="eyebrow">ความเป็นส่วนตัว</p><h2 id="pin-title">ปลดล็อกแอป</h2><p>PIN เป็นเพียงการล็อกหน้าจอ ข้อมูลในเบราว์เซอร์ไม่ได้เข้ารหัส</p></div></div>
+    <form id="pin-form" class="form-grid">
+      <label class="field"><span>PIN 4–8 หลัก</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required autocomplete="current-password"></label>
+      <button class="button button-primary" type="submit">ปลดล็อก</button>
+      <p class="form-message" id="pin-message" role="status"></p>
+    </form>
+  </dialog>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="platform-loader.js" defer></script>
+  <script src="app.js" defer></script>
+  <script id="page-lineups-js">
+window.ACADEMY_PAGE_ROUTE = "lineups";
+// Page entry for lineups. Shared app logic is in app.js.
+  </script>
+</body>
+</html>

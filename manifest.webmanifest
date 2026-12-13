@@ -1,0 +1,18 @@
+{
+  "name": "ห้องเรียนฟุตบอล · Academy Manager",
+  "short_name": "ห้องเรียนฟุตบอล",
+  "description": "จัดการอคาเดมีฟุตบอลของคุณในที่เดียว",
+  "lang": "th",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f5fa",
+  "theme_color": "#0c3477",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
